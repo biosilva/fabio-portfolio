@@ -1,0 +1,50 @@
+---
+import Icon from "./Icon.astro";
+import StepCard from "./StepCard.astro";
+/** Five steps in a row, joined by arrows (one column on phones). */
+interface Props {
+  steps: { icon: string; step: string; title: string; text: string; accent?: boolean }[];
+  label: string;
+}
+const { steps, label } = Astro.props;
+---
+<div class="diagram">
+  <ol class="step-grid" aria-label={label} style={`--cols:${steps.length}`}>
+    {steps.map((s, i) => (
+      <li>
+        <StepCard {...s} padding="16px">
+          {i < steps.length - 1 && <span class="next-arrow" aria-hidden="true"><Icon name="Arrow Right" size={16} /></span>}
+        </StepCard>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<style>
+  .step-grid {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    gap: 28px;
+    width: 100%;
+  }
+  .step-grid li { display: flex; }
+  .step-grid li > :global(.step-card) { flex: 1; }
+  .next-arrow {
+    position: absolute;
+    top: 50%;
+    right: -23px;
+    transform: translateY(-50%);
+    color: var(--text-secondary);
+    display: flex;
+  }
+  @media (max-width: 1199.98px) {
+    .step-grid { gap: 20px; }
+    .next-arrow { right: -19px; }
+  }
+  @media (max-width: 809.98px) {
+    .step-grid { grid-template-columns: 1fr; gap: 10px; }
+    .next-arrow { display: none; }
+  }
+</style>

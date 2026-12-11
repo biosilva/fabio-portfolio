@@ -1,0 +1,26 @@
+---
+/** Breadcrumb, title and subtitle at the top of a case study. */
+interface Props {
+  current: string;
+  title: string;
+  subtitle: string;
+  section?: string;
+  sectionHref?: string;
+}
+const { current, title, subtitle, section = "Work", sectionHref = "/work" } = Astro.props;
+---
+<div class="page-header">
+  <nav class="crumbs caption" aria-label="Breadcrumb">
+    <a class="link" href={sectionHref}>{section}</a>
+    <span aria-hidden="true">/</span>
+    <span class="current" aria-current="page">{current}</span>
+  </nav>
+  <h1 class="title">{title}</h1>
+  <p class="subtitle">{subtitle}</p>
+</div>
+
+<style>
+  .page-header { display: flex; flex-direction: column; gap: 12px; }
+  .crumbs { display: flex; gap: 6px; }
+  .crumbs .current { color: var(--text); }
+</style>

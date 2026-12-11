@@ -1,0 +1,48 @@
+---
+import "../styles/global.css";
+import "../styles/diagrams.css";
+import Nav from "../components/Nav.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  nav?: "work" | "about";
+  noIndex?: boolean;
+}
+const { title, description, nav, noIndex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname.replace(/\/$/, "") || "/", Astro.site);
+const socialImage = new URL("/social-image.png", Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noIndex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#141210" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={socialImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
+
+    <link rel="preload" href="/fonts/abc-diatype-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/abc-marist-500.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <Nav current={nav} />
+    <main>
+      <slot />
+    </main>
+  </body>
+</html>

@@ -1,130 +1,64 @@
 ---
-import { getImage } from "astro:assets";
-import type { Project } from "../data/projects";
-import Pills from "./Pills.astro";
+import { Image } from "astro:assets";
 import Icon from "./Icon.astro";
+import type { Project } from "../data/projects";
 
 interface Props {
   project: Project;
-  headingLevel?: "h2" | "h3";
+  eager?: boolean;
 }
-
-const { project, headingLevel: Heading = "h3" } = Astro.props;
-
-// Art direction: wide screenshot on desktop/tablet, square crop on phones.
-const [desktop, mobile] = await Promise.all([
-  getImage({ src: project.image, widths: [640, 960, 1280, 1600], format: "webp" }),
-  getImage({ src: project.imageMobile, widths: [480, 800, 1125], format: "webp" }),
-]);
+const { project, eager = false } = Astro.props;
+const { href, label, title, description, detail, image, imageAlt } = project;
 ---
-
-<article class="card">
-  <div class="text">
-    <p class="meta">{project.number} — {project.client} · {project.year}</p>
-    <Heading class="h3 title">
-      <a href={`/${project.slug}`}>{project.title}</a>
-    </Heading>
-    <Pills items={project.tags} />
-    <span class="cta" aria-hidden="true">View case study <Icon name="arrow-right" size={18} /></span>
+<a class="card" href={href}>
+  <div class="image-panel">
+    <Image
+      class="image"
+      src={image}
+      alt={imageAlt}
+      widths={[400, 600, 900].filter((w) => w <= image.width)}
+      sizes="(min-width: 928px) 300px, 70vw"
+      loading={eager ? "eager" : "lazy"}
+    />
   </div>
-  <div class="media">
-    <picture>
-      <source media="(max-width: 809.98px)" srcset={mobile.srcSet.attribute} sizes="100vw" type="image/webp" />
-      <source srcset={desktop.srcSet.attribute} sizes="(min-width: 1200px) 640px, 60vw" type="image/webp" />
-      <img
-        src={desktop.src}
-        alt={project.imageAlt}
-        width={project.image.width}
-        height={project.image.height}
-        loading="lazy"
-        decoding="async"
-      />
-    </picture>
+  <div class="meta">
+    <div class="text">
+      <p class="overline">{label}</p>
+      <h3 class="card-title">{title}</h3>
+      <p class="body-secondary description">{description}</p>
+      {detail && <p class="caption">{detail}</p>}
+    </div>
+    <Icon name="Arrow Right" size={16} class="arrow" />
   </div>
-</article>
+</a>
 
 <style>
   .card {
-    position: relative;
-    display: grid;
-    grid-template-columns: 2fr 3fr;
-    min-height: clamp(420px, 36vw, 500px);
-    border: 1px solid var(--line);
-    background: var(--surface);
-    overflow: hidden;
-  }
-  .text {
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-    gap: 1rem;
-    padding: clamp(1.5rem, 3vw, 2.5rem);
-  }
-  .meta {
-    font-family: var(--font-serif);
-    font-size: var(--fs-xs);
-    color: var(--accent);
-    letter-spacing: -0.02em;
-  }
-  .title a {
+    gap: 14px;
+    color: var(--text);
     text-decoration: none;
   }
-  /* Whole card is clickable via the heading link */
-  .title a::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-  }
-  .cta {
-    display: inline-flex;
+  .image-panel {
+    display: flex;
     align-items: center;
-    gap: 0.5rem;
-    font-size: var(--fs-xs);
-    font-weight: 500;
-  }
-  .cta :global(svg) {
-    transition: transform 0.3s ease;
-  }
-  .media {
-    display: grid;
-    place-items: center;
-    padding: clamp(1.5rem, 4vw, 3rem);
-    background: var(--box-surface);
+    justify-content: center;
+    height: 400px;
+    background: var(--background);
+    border: 1px solid var(--line);
     overflow: hidden;
   }
-  .media img {
-    width: 100%;
-    max-width: 560px;
-    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  .image-panel :global(.image) {
+    width: 70%;
+    height: auto;
+    transition: transform 0.9s cubic-bezier(0.45, 0, 0.25, 1);
   }
-  .card:hover .media img {
-    transform: scale(1.03);
-  }
-  .card:hover .cta :global(svg) {
-    transform: translateX(4px);
-  }
-  .card:focus-within {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
-  }
-  .title a:focus-visible {
-    outline: none;
-  }
-
-  @media (max-width: 809.98px) {
-    .card {
-      grid-template-columns: 1fr;
-      min-height: 0;
-    }
-    .media {
-      order: -1;
-      padding: 1.5rem 1.5rem 0;
-      align-items: end;
-    }
-    .media img {
-      max-width: 360px;
-    }
-  }
+  .card:hover .image-panel :global(.image),
+  .card:focus-visible .image-panel :global(.image) { transform: scale(1.1); }
+  .meta { display: flex; align-items: flex-start; gap: 16px; }
+  .text { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+  .description { color: var(--text); }
+  .meta :global(.arrow) { flex: none; margin-top: 2px; transition: transform 0.3s ease; }
+  .card:hover .meta :global(.arrow) { transform: translateX(3px); }
 </style>

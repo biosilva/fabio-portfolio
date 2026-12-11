@@ -1,0 +1,31 @@
+---
+import Icon from "./Icon.astro";
+interface Props {
+  title: string;
+  href: string;
+}
+const { title, href } = Astro.props;
+---
+<a class="next col" href={href}>
+  <span class="text">
+    <span class="overline">Next case study</span>
+    <span class="card-title">{title}</span>
+  </span>
+  <Icon name="Arrow Right" size={18} />
+</a>
+
+<style>
+  .next {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    color: var(--text);
+  }
+  .text { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+  .next :global(.icon) { transition: transform 0.3s ease; }
+  .next:hover :global(.icon) { transform: translateX(4px); }
+</style>

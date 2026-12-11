@@ -1,0 +1,19 @@
+---
+interface Props {
+  date: string;
+  role: string;
+  description?: string;
+}
+const { date, role, description } = Astro.props;
+---
+<div class="job">
+  <p class="overline-l">{date}</p>
+  <h3 class="heading-s">{role}</h3>
+  {description && <p class="body-secondary">{description}</p>}
+  {Astro.slots.has("default") && <div class="details body-secondary"><slot /></div>}
+</div>
+
+<style>
+  .job { display: flex; flex-direction: column; gap: 4px; }
+  .details :global(ul) { padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; }
+</style>

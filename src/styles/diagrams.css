@@ -1,0 +1,48 @@
+/* Shared pieces for the hand-built diagrams in the case studies */
+.diagram {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 48px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.diagram.filled { background: var(--background); }
+@media (max-width: 809.98px) {
+  .diagram { padding: 20px; }
+}
+.flow-arrow { color: var(--text-secondary); flex: none; display: grid; place-items: center; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--panel-alt);
+  border: 1px solid var(--line);
+}
+.visual-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  background: var(--panel-alt);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.visual-card .visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 160px;
+  padding: 16px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.visual-card .visual-text { display: flex; flex-direction: column; gap: 4px; padding: 0 4px 4px; }
+.accent-text { color: var(--accent); }

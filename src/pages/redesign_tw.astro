@@ -1,206 +1,268 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import CaseStudy from "../components/CaseStudy.astro";
-import CaseHero from "../components/CaseHero.astro";
+import Base from "../layouts/Base.astro";
+import Contact from "../components/Contact.astro";
+import Demo from "../components/Demo.astro";
+import DetailRow from "../components/DetailRow.astro";
 import Figure from "../components/Figure.astro";
-import Intro from "../components/Intro.astro";
-import SectionHeader from "../components/SectionHeader.astro";
-import FeatureColumns from "../components/FeatureColumns.astro";
-import FeatureBox from "../components/FeatureBox.astro";
-import NextProject from "../components/NextProject.astro";
+import Icon from "../components/Icon.astro";
+import MetaList from "../components/MetaList.astro";
+import NextCaseStudy from "../components/NextCaseStudy.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Rows from "../components/Rows.astro";
+import Slideshow from "../components/Slideshow.astro";
+import Stats from "../components/Stats.astro";
+import StepCard from "../components/StepCard.astro";
+import SwitcherDemo from "../components/demos/SwitcherDemo";
+import AllocationSliderDemo from "../components/demos/AllocationSliderDemo";
 
 import hero from "../assets/images/true-wealth/hero.png";
-import mobileStrategy from "../assets/images/true-wealth/mobile-strategy.png";
-import initialDirection from "../assets/images/true-wealth/initial-direction.png";
-import evolvedDirection from "../assets/images/true-wealth/evolved-direction.png";
-import outcomeDesktop from "../assets/images/true-wealth/outcome-desktop.png";
-import outcomeMobile from "../assets/images/true-wealth/outcome-mobile.png";
-import cohortLoop from "../assets/images/true-wealth/cohort-release-loop.png";
-import portfoliosOverview from "../assets/images/true-wealth/portfolios-overview.png";
-import clarity from "../assets/images/true-wealth/clarity-at-all-times.png";
-import editMode from "../assets/images/true-wealth/edit-mode.png";
----
+import goals from "../assets/images/true-wealth/goals.png";
+import process from "../assets/images/true-wealth/process.png";
+import strategy from "../assets/images/true-wealth/strategy.png";
 
-<BaseLayout
+const cohortSteps = [
+  { icon: "Users", step: "Step 01", title: "Initiate release of a cohort", text: "Launch to Cohort A" },
+  { icon: "Message Square Text", step: "Step 02", title: "Receive and analyse feedback", text: "Collect and monitor" },
+  { icon: "List Checks", step: "Step 03", title: "Address critical points", text: "Fix and improve" },
+  { icon: "Users Round", step: "Step 04", title: "Release again to another cohort", text: "Roll out to Cohort B", accent: true },
+];
+---
+<Base
   title="Redesigning True Wealth for 35'000 users — Fábio Silva"
   description="Case study: redesigning the True Wealth app for 35'000 users, with one strategy across all products, a dedicated mobile experience and a live edit mode."
 >
-  <CaseHero
-    title="Redesigning the True Wealth app for 35'000 users"
-    lead="One investment strategy, many products. A complete redesign that makes the strategy the backbone of the app, with a mobile experience and an edit mode built for how people actually manage their money."
-    meta="Product Designer · True Wealth · 2026"
-  />
+  <article class="page">
+    <header class="col">
+      <PageHeader current="True Wealth" title="Redesigning the True Wealth app for 35’000 users" subtitle="One investment strategy, many products." />
+      <MetaList items={[["Role", "Product designer, lead designer"], ["Team", "1 designer, 3 engineers, 1 product owner"], ["Timeline", "July 2025 – July 2026"], ["Platforms", "Web, iOS & Android"]]} />
+    </header>
 
-  <CaseStudy>
-    <div class="section stack">
-      <Figure src={hero} alt="Redesigned True Wealth investment strategy screen on desktop" priority />
-      <Intro
-        items={[
-          {
-            label: "About",
-            text: "True Wealth is a Swiss digital investment service. People use it to invest across free assets and pillar 3a products. As the range of products grew, the app had to grow with it without losing the bigger picture.",
-          },
-          {
-            label: "In brief",
-            text: "Align a whole organisation on one vision of the new experience, work through many opinions, and commit to a single version.",
-          },
-          {
-            label: "Impact",
-            text: "One holistic strategy across all products, a dedicated mobile experience, and a clearer structure for every user. Raised completion of funding and recurring payments from 25% to 50%, through usability testing and iteration.",
-          },
-        ]}
-      />
+    <div class="col-wide">
+      <Figure src={hero} variant="hero" eager alt="The redesigned True Wealth dashboard: investment strategy with the asset allocation donut and portfolio characteristics" />
     </div>
 
-    <section class="section stack">
-      <SectionHeader eyebrow="Goals" title="Where it all began.">
-        <p>
-          Every new product made the app harder to read as a whole. We needed room to add products while keeping one
-          message visible: one strategy, whatever you invest in.
-        </p>
-      </SectionHeader>
-      <FeatureColumns
-        items={[
-          {
-            title: "Keep the strategy visible",
-            text: "Add new products while the holistic strategy stays visible across all of them.",
-          },
-          {
-            title: "A better edit mode",
-            text: "Let users change their target allocation across the levels of asset classes and see the impact live.",
-          },
-          {
-            title: "A real mobile experience",
-            text: "The old mobile view was the desktop site made responsive. It needed its own design.",
-          },
-        ]}
-      />
-      <Figure src={mobileStrategy} alt="Three mobile screens: portfolio switcher, investment strategy donut and edit mode" />
+    <section class="col stack-16">
+      <div class="prose body">
+        <p>True Wealth is a Swiss digital investment service. People use it to invest across free assets and pillar 3a products. As the range of products grew, the app had to grow with it without losing the bigger picture.</p>
+        <p>The brief: align a whole organisation on one vision of the new experience, work through many opinions, and commit to a single version. The result was one holistic strategy across all products, a dedicated mobile experience, and a clearer structure for every user, released to 35’000 users in cohorts.</p>
+      </div>
+      <Stats items={[
+        ["25% → 50%", "Completion of funding and recurring-payment setup, measured in Metabase over 2 sprints against the previous version."],
+        ["5% → 50%", "Of users moved to the new app in staged cohorts."],
+        ["Ongoing", "Internal testing of every new version, shared on Slack, with feedback collected in the thread."],
+      ]} />
     </section>
 
-    <section class="section">
-      <SectionHeader eyebrow="Challenge" title="Alignment was the hard part.">
-        <p>
-          The challenge wasn’t a single screen. Multiple stakeholders had different perspectives on how the new
-          experience should look and work. We needed to build a shared understanding, work through feedback
-          constructively, and agree on one direction.
-        </p>
-      </SectionHeader>
+    <section class="col stack">
+      <h2 class="heading-m">Every new product made the app harder to read</h2>
+      <div class="prose body">
+        <p>Products were mixed into the content. To see the companies in untied assets or in pillar 3a, users had to switch context inside each section. The portfolio characteristics mixed everything too: risk and performance, past data and projections.</p>
+        <p>We needed room for more products while keeping one message visible: one strategy, whatever you invest in. That set three goals.</p>
+      </div>
+      <Rows>
+        <DetailRow label="Keep the strategy visible" value="Add new products while the holistic strategy stays visible across all of them." />
+        <DetailRow label="A better edit mode" value="Let users change their target allocation across the levels of asset classes and see the impact live." />
+        <DetailRow label="A real mobile experience" value="The old mobile view was the desktop site made responsive. It needed its own design." />
+      </Rows>
     </section>
 
-    <section class="section stack">
-      <SectionHeader eyebrow="Approach" title="A continuous feedback loop." />
-      <FeatureColumns
-        items={[
-          {
-            icon: "square-play",
-            title: "01. Prototype walkthroughs",
-            text: "Regular walkthroughs helped us review the experience together and surface concerns early.",
-          },
-          {
-            icon: "message-square-more",
-            title: "02. Independent feedback",
-            text: "Stakeholders could explore the prototype on their own and share smaller comments asynchronously.",
-          },
-          {
-            icon: "calendar",
-            title: "03. Focused discussions",
-            text: "We brought bigger topics to meetings to resolve open questions and agree on a shared direction.",
-          },
-        ]}
-      />
-      <div class="grid-2 directions">
-        <Figure
-          src={initialDirection}
-          caption="Initial direction"
-          alt="Initial design direction: strategy and holdings screens"
-          maxWidth={530}
-        />
-        <Figure
-          src={evolvedDirection}
-          caption="Evolved direction"
-          alt="Evolved design direction after stakeholder feedback"
-          maxWidth={530}
-        />
+    <div class="col-wide">
+      <Figure class="wide-only" src={goals} alt="Three phone screens of the redesigned app: portfolios overview, investment strategy and the asset classes list" caption="The three goals that shaped the redesign." />
+      <Slideshow class="phone-only" image={goals} source="split" columns={3} sliceRatio={0.471} label="True Wealth goals screens" caption="The three goals that shaped the redesign." />
+    </div>
+
+    <section class="col stack">
+      <h2 class="heading-m">The hard part wasn’t a screen. It was agreeing on one</h2>
+      <div class="prose body">
+        <p>Stakeholders from investment, support and marketing each had their own picture of how the new app should look and work. We needed to build a shared understanding, work through feedback constructively, and agree on one direction.</p>
+        <p>The biggest disagreement was about structure. I wanted to separate the strategy from the portfolio data. A strategy page would hold risk, diversification, investment universe, currency hedging and asset allocation, plus a few key figures on total wealth, not on individual portfolios.</p>
+        <p>Stakeholders wanted one page, with strategy and portfolio data together. After the walkthroughs, we went with one page.</p>
+        <p>Looking back, the one page works well. Navigation stays simple, and users see strategy and data together without leaving the dashboard. Two pages would have separated strategy and data more clearly, but users would have had to move between them.</p>
       </div>
     </section>
 
-    <section class="section stack">
-      <SectionHeader eyebrow="Outcome" title="One shared direction.">
-        <p>
-          After several rounds of feedback and discussion, we aligned on a single version that covered the original
-          requirements and additional needs identified along the way. The holistic view became the foundation of the
-          app.
-        </p>
-      </SectionHeader>
-      <Figure src={outcomeDesktop} alt="Final investment strategy screen on desktop" />
-      <Figure src={outcomeMobile} alt="Final mobile screens showing a drill-down into European equities" />
+    <section class="col stack">
+      <h2 class="heading-m">10 rounds of walkthroughs to one version</h2>
+      <Rows>
+        <DetailRow label="01 · Walkthroughs" value="Regular prototype walkthroughs helped us review the experience together and surface concerns early." />
+        <DetailRow label="02 · Async feedback" value="Stakeholders could explore the prototype on their own and share smaller comments asynchronously." />
+        <DetailRow label="03 · Discussions" value="We brought bigger topics to meetings to resolve open questions and agree on a shared direction." />
+      </Rows>
     </section>
 
-    <section class="section stack">
-      <SectionHeader eyebrow="Release" title="Rolling out in cohorts.<br />Small steps, real feedback, constant improvement.">
-        <p>
-          Instead of a big-bang launch, we released step by step, starting at 5% of users and widening in stages up to
-          50%. At each stage we collected feedback, identified critical pain points and fixed them before opening the
-          next cohort.
-        </p>
-        <p>
-          The most important finding was about navigation. Several users had trouble finding the product switcher,
-          because we had initially separated products and portfolios. Their comments led us to combine the two into a
-          single switcher, which gives a simpler overview of everything a user holds and removes any doubt about where
-          to look.
-        </p>
-      </SectionHeader>
-      <Figure
-        src={cohortLoop}
-        alt="Four-step release loop: initiate release of a cohort, receive and analyse feedback, address critical points, release again to another cohort"
-      />
+    <section class="col stack">
+      <h2 class="heading-m">I owned the structure, the flows and the prototypes</h2>
+      <Rows>
+        <DetailRow label="I owned">
+          <p>Information architecture and the new navigation</p>
+          <p>End-to-end flows and high-fidelity design, web and mobile</p>
+          <p>Prototypes and the stakeholder walkthroughs</p>
+          <p>Usability tests and iterations</p>
+        </DetailRow>
+        <DetailRow label="The team">
+          <p>PM: scope, priorities and rollout plan</p>
+          <p>3 engineers: frontend and backend build</p>
+          <p>Stakeholders from investment, support and marketing</p>
+        </DetailRow>
+      </Rows>
     </section>
 
-    <section class="section stack stack--tight">
-      <h2 class="h2 section-title-left">Features in detail</h2>
-      <FeatureBox title="Portfolios overview">
-        <p slot="text">
-          Every product and every child’s portfolio now lives in one switcher. Users see their total wealth first, then
-          the totals of their other portfolios.
-        </p>
-        <Figure src={portfoliosOverview} alt="Portfolio switcher listing all products and portfolios" maxWidth={440} />
-      </FeatureBox>
-      <FeatureBox title="Clarity at all times">
-        <p slot="text">
-          On desktop, the product &amp; portfolio switcher sits in the header: always visible, one click away. With
-          data-heavy screens, it keeps users oriented.
-        </p>
-        <Figure src={clarity} alt="Desktop header with the product and portfolio switcher open" maxWidth={440} />
-      </FeatureBox>
-      <FeatureBox title="Edit mode, the same on mobile and desktop" layout="stack">
-        <p slot="text">
-          For users who want to customise their strategy, edit mode now works the same on both desktop and mobile. The
-          target allocation slider, which sets the target for a specific asset class, is available at all times on
-          every screen. That lets users see the effect of a change right where it matters, such as the projected return
-          or the instruments behind it. This delivers on the original goal of seeing the impact of a change live.
-        </p>
-        <Figure src={editMode} alt="Three mobile screens of edit mode with the target allocation slider" maxWidth={880} />
-      </FeatureBox>
+    <section class="col stack">
+      <h2 class="heading-m">One strategy became the foundation of the app</h2>
+      <p class="body">After several rounds of feedback and discussion, we aligned on a single version that covered the original requirements and additional needs identified along the way. The holistic view became the foundation of the app, and the portfolio characteristics were regrouped so risk, performance, past data and projections no longer sit together.</p>
     </section>
 
-    <section class="section">
-      <SectionHeader eyebrow="Reflections" title="What I'd do differently">
-        <p>
-          Along the way we added extras that weren’t in the original scope. They were nice to have, but they stretched
-          the project and pushed back go-live. In hindsight, I’d ship the agreed core first and add the rest step by
-          step. Users would have had the new experience sooner, and real feedback would have decided what to build next.
-        </p>
-      </SectionHeader>
-    </section>
-  </CaseStudy>
+    <div class="col-wide">
+      <Figure src={process} alt="The investment strategy page with the risk and return characteristics regrouped in tabs" />
+    </div>
 
-  <NextProject current="redesign_tw" />
-</BaseLayout>
+    <div class="col-wide">
+      <Figure class="wide-only" src={strategy} alt="Three phone screens showing the investment strategy in edit mode" caption="The investment strategy at the centre of every product." />
+      <Slideshow class="phone-only" image={strategy} source="split" columns={3} sliceRatio={0.4674} label="True Wealth investment strategy screens" caption="The investment strategy at the centre of every product." />
+    </div>
+
+    <section class="col stack">
+      <h2 class="heading-m">Released to 5% first, then widened to 50%</h2>
+      <div class="prose body">
+        <p>Instead of a big-bang launch, we released step by step, starting at 5% of users and widening in stages up to 50%. At each stage we collected feedback, identified critical pain points and fixed them before opening the next cohort.</p>
+        <p>The most important finding was about navigation. Several users had trouble finding the product switcher, because we had initially separated products and portfolios. Their comments led us to combine the two into a single switcher, which gives a simpler overview of everything a user holds and removes any doubt about where to look.</p>
+      </div>
+    </section>
+
+    <figure class="col-wide stack">
+      <div class="diagram cohort">
+        <div class="loop wide-only" aria-hidden="true">
+          <div class="bracket"><span class="arrowhead"><Icon name="Arrow Down" size={14} /></span></div>
+          <span class="repeat-pill ui"><Icon name="Refresh Cw" size={14} />Repeat for the next cohort</span>
+        </div>
+        <ol class="cohort-steps">
+          {cohortSteps.map((s, i) => (
+            <>
+              {i > 0 && <li class="flow-arrow" aria-hidden="true"><Icon name="Arrow Right" size={16} class="arrow-h" /><Icon name="Arrow Down" size={16} class="arrow-v" /></li>}
+              <li class="cohort-step"><StepCard {...s} /></li>
+            </>
+          ))}
+        </ol>
+      </div>
+      <figcaption class="caption">Each cohort: release, collect feedback, fix critical issues, widen.</figcaption>
+    </figure>
+
+    <section class="col stack">
+      <h2 class="heading-m">Users couldn’t find the switcher, so I merged two into one</h2>
+      <p class="body">Cohort feedback showed people couldn’t find the product switcher. These are the options I weighed, and why two of them were ruled out.</p>
+      <Rows>
+        <DetailRow muted label="Ruled out" statement="Keep products and portfolios separate" value="The initial direction. Cohort feedback showed users couldn’t find the portfolio switcher." />
+        <DetailRow muted label="Ruled out" statement="Side by side" value="It took space from data-heavy screens on mobile." />
+        <DetailRow muted label="Chosen" statement="One combined switcher" value="Total wealth first, then each portfolio. One view shows every product and portfolio, which gives the holistic strategy a clear place, and switching takes fewer steps." />
+      </Rows>
+    </section>
+
+    <section class="col stack">
+      <h2 class="heading-m">Three details that keep users oriented</h2>
+    </section>
+
+    <section class="col stack-s">
+      <h3 class="heading-s">Total wealth first, then each portfolio</h3>
+      <p class="body">Every product and every child’s portfolio now lives in one switcher. Users see their total wealth first, then the totals of their other portfolios.</p>
+    </section>
+
+    <section class="col stack-s">
+      <h3 class="heading-s">The switcher never leaves the header</h3>
+      <div class="prose body">
+        <p>On desktop, the product &amp; portfolio switcher sits in the header: always visible, one click away. With data-heavy screens, it keeps users oriented.</p>
+        <p>Products now sit at the top level. Picking one there applies to the whole dashboard, so users no longer switch context section by section.</p>
+      </div>
+    </section>
+
+    <div class="col-wide">
+      <Demo padding="48px">
+        <div class="wide-only switcher-desktop">
+          <SwitcherDemo client:visible mode="desktop" style={{ width: "100%", height: "100%" }} />
+        </div>
+        <div class="phone-only switcher-mobile">
+          <SwitcherDemo client:visible mode="mobile" style={{ width: "100%", height: "100%" }} />
+        </div>
+      </Demo>
+    </div>
+
+    <section class="col stack-s">
+      <h3 class="heading-s">The allocation slider works on every screen</h3>
+      <div class="prose body">
+        <p>Edit mode now works the same on desktop and mobile. The target allocation slider sets the target for one asset class, and users can reach it on every screen.</p>
+        <p>I put the slider on every screen because people decide while looking at the data, such as the total costs or the companies they hold. As they slide, the companies update to the new weight within that asset class, for example equities.</p>
+      </div>
+    </section>
+
+    <div class="col-wide">
+      <Demo padding="48px">
+        <div class="slider-demo">
+          <AllocationSliderDemo client:visible style={{ width: "100%", height: "100%" }} />
+        </div>
+      </Demo>
+    </div>
+
+    <section class="col stack">
+      <h2 class="heading-m">Results</h2>
+      <Rows>
+        <DetailRow label="Funding & recurring payments" statement="Completion rose from 25% to 50%." value="Measured in Metabase over 2 sprints against the previous version." />
+        <DetailRow label="Rollout" statement="Released from 5% to 50% of users in 5 cohorts." value="A handful of critical issues found and fixed before each step." />
+        <DetailRow label="Mobile" statement="Share of sessions went up" value="The share of sessions on mobile went up, as well as the time spent using the app." />
+        <DetailRow label="Stakeholders" statement="One agreed version after 10 rounds of walkthroughs." value="The one page solution gives a complete overview of what the user can do without making the navigation complicated." />
+      </Rows>
+    </section>
+
+    <section class="col stack">
+      <h2 class="heading-m">What I learned</h2>
+      <p class="body">Along the way we added extras that weren’t in the original scope, such as reorganising the portfolio characteristics and fixing the color palette on dark mode. They were nice to have, but they pushed go-live back by 4 sprints in total. In hindsight, I’d ship the agreed core first and add the rest step by step. Users would have had the new experience sooner, and real feedback would have decided what to build next.</p>
+    </section>
+
+    <NextCaseStudy title="Trading Workbench" href="/trading_workbench" />
+    <Contact />
+  </article>
+</Base>
 
 <style>
-  .directions {
-    width: min(1100px, calc(100vw - 2 * var(--gutter)));
-    justify-self: center;
+  .stack-16 { display: flex; flex-direction: column; gap: 16px; }
+
+  /* Cohort diagram */
+  .cohort { gap: 28px; }
+  .loop { display: flex; flex-direction: column; align-items: center; width: 100%; padding-top: 16px; }
+  .bracket {
+    position: relative;
+    width: 76%;
+    height: 28px;
+    border: 1px solid var(--text-secondary);
+    border-bottom: 0;
+    border-radius: 14px 14px 0 0;
+  }
+  .arrowhead { position: absolute; left: -8px; bottom: -10px; color: var(--text-secondary); display: flex; }
+  .repeat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: -16px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: var(--panel-alt);
+    border: 1px solid var(--line);
+    position: relative;
+  }
+  .repeat-pill :global(.icon) { color: var(--text-secondary); }
+  .cohort-steps { list-style: none; padding: 0; display: flex; align-items: center; gap: 10px; width: 100%; }
+  .cohort-step { flex: 1; min-width: 0; align-self: stretch; display: flex; }
+  .cohort-step :global(.step-card) { flex: 1; }
+  .cohort :global(.arrow-v) { display: none; }
+  @media (max-width: 809.98px) {
+    .cohort-steps { flex-direction: column; align-items: stretch; }
+    .cohort :global(.arrow-h) { display: none; }
+    .cohort :global(.arrow-v) { display: block; }
+  }
+
+  /* Demos */
+  .switcher-desktop { width: 100%; max-width: 782px; aspect-ratio: 782 / 502; }
+  .switcher-mobile { width: 260px; height: 552px; }
+  .slider-demo { width: 320px; height: 678px; }
+  @media (max-width: 809.98px) {
+    .slider-demo { width: 260px; height: 551px; }
   }
 </style>

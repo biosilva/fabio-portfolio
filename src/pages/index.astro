@@ -1,173 +1,135 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import ProjectCard from "../components/ProjectCard.astro";
-import { projects } from "../data/projects";
+import Base from "../layouts/Base.astro";
+import Button from "../components/Button.astro";
+import Contact from "../components/Contact.astro";
+import ExperienceItem from "../components/ExperienceItem.astro";
+import Icon from "../components/Icon.astro";
+import ProjectGrid from "../components/ProjectGrid.astro";
+import SectionHeader from "../components/SectionHeader.astro";
+import { selectedWork } from "../data/projects";
+import { contact } from "../data/site";
 
-const facts = [
-  { label: "Currently", value: "Product Designer, True Wealth" },
-  { label: "Located", value: "Zug, Switzerland" },
-  { label: "Originally", value: "From Portugal" },
+const moreWork = [
+  { href: "/3a_retirement", title: "Pillar 3a retirement", text: "Planning pillar 3a withdrawals at retirement age · True Wealth" },
+  { href: "/migrolino", title: "Jubiläums Couponing", text: "Two daily games that brought shoppers back · migrolino" },
+  { href: "/pipe_design_system", title: "Pipe design system", text: "One design system for banking and trading · ti&m" },
 ];
-
-const stats = [
-  { value: "8", label: "years in banking and investing" },
-  { value: "2", label: "best of Swiss awards, Web and Apps 2020" },
-  { value: "35'000", label: "users on the redesigned True Wealth app" },
-  { value: "2", label: "ventures founded: doorz and LivXP" },
-];
-
-const CV_URL = "https://drive.google.com/file/d/1XbfuvRWqPpcSxb9COh5zrRzuUEw14BqB/view?usp=sharing";
 ---
-
-<BaseLayout
-  title="Fábio Silva: product designer for investing, trading and banking"
-  description="Fábio Silva, product designer in Zug, Switzerland. 12 years, mostly in banking and investing. Case studies: True Wealth, Trading Workbench, Banking Suite."
+<Base
+  title="Fábio Silva — Product Designer"
+  description="Product designer making investing, trading and banking feel simple. 12 years designing financial products in Switzerland."
 >
-  <section class="intro container">
-    <h1 class="h1">
-      Product designer making <em>investing, trading &amp; banking</em> feel simple.
-    </h1>
-
-    <div class="about">
-      <dl class="facts">
-        {
-          facts.map((f) => (
-            <div>
-              <dt>{f.label}</dt>
-              <dd>{f.value}</dd>
-            </div>
-          ))
-        }
-      </dl>
-      <div class="bio">
-        <p>
-          Hey, I’m Fábio. I spent eight years at ti&amp;m designing banking and trading products, including an
-          e-banking platform that won Best of Swiss Web and Best of Swiss Apps. Along the way I founded doorz and
-          co-founded LivXP, so I’ve also built products from zero.
-        </p>
-        <p>
-          Today I’m a product designer at True Wealth, where I recently redesigned the app for 35’000 users around one
-          investment strategy. Beyond finance, I’ve also worked in retail. The domain changes; the job doesn’t: turning
-          complex, data-heavy workflows into products people can trust.
+  <section class="section hero">
+    <div class="col hero-content">
+      <p class="overline-l">Fábio Silva · Zug, Switzerland</p>
+      <h1 class="display">Product designer making <em>investing, trading &amp; banking</em> feel simple.</h1>
+      <p class="body muted">I’m a product designer from Portugal, based in Zug. For 12 years I’ve designed banking, trading and investing products, from the first flow to the details that make them feel trustworthy.</p>
+      <p class="highlight">
+        <span class="dot" aria-hidden="true"></span>
+        <a class="inline-link" href="/redesign_tw">Redesigning the True Wealth app for 35’000 users</a>
+      </p>
+      <div class="open-to-roles">
+        <h2 class="callout-title heading-s"><span class="mark" aria-hidden="true">F</span>Open to new roles</h2>
+        <p class="body-secondary">Product Designer roles in fintech and beyond, in Switzerland or remote.</p>
+        <p class="cv-link">
+          <a class="inline-link" href={contact.cv} target="_blank" rel="noopener">View my CV</a>
+          <Icon name="Arrow Up Right" size={14} />
         </p>
       </div>
     </div>
-
-    <ul class="stats">
-      {
-        stats.map((s) => (
-          <li>
-            <span class="number">{s.value}</span>
-            <span class="label">{s.label}</span>
-          </li>
-        ))
-      }
-    </ul>
-
-    <a class="button" href={CV_URL} target="_blank" rel="noopener">View CV</a>
   </section>
 
-  <section id="work" class="work container" aria-labelledby="work-heading">
-    <h2 id="work-heading" class="h2">Selected case studies</h2>
-    <div class="cards">
-      {projects.map((p) => <ProjectCard project={p} />)}
+  <section class="section selected-work" aria-labelledby="selected-work">
+    <div class="col-wide stack-l">
+      <div class="col header-col">
+        <SectionHeader label="Selected work">
+          <Button href="/work" variant="secondary">All work</Button>
+        </SectionHeader>
+        <h2 id="selected-work" class="sr-only">Selected work</h2>
+      </div>
+      <ProjectGrid projects={selectedWork} eager />
     </div>
   </section>
-</BaseLayout>
+
+  <section class="section experience" aria-label="Experience">
+    <div class="col stack-l">
+      <SectionHeader label="Experience" />
+      <div class="jobs">
+        <ExperienceItem date="2022 — Now" role="Product Designer · True Wealth" description="Redesigned the app around one investment strategy and designed new products such as vested benefits and pillar 3a withdrawals." />
+        <ExperienceItem date="2014 — 2022" role="Interaction Designer → Senior Interaction Designer · ti&m" description="Banking Suite and eLounge for CIC, and Trading Workbench for VZ. Built the design systems behind them." />
+        <ExperienceItem date="2019" role="Co-founder · LivXP" description="Co-founded a startup and shaped the product from zero." />
+        <ExperienceItem date="2016" role="Founder · doorz" description="Founded doorz, a platform where only experiences matter." />
+      </div>
+    </div>
+  </section>
+
+  <section class="section more-work" aria-label="More work">
+    <div class="col more-content">
+      <SectionHeader label="More work" />
+      <ul class="more-list">
+        {moreWork.map((w) => (
+          <li>
+            <a href={w.href}>
+              <span class="heading-s">{w.title}</span>
+              <span class="caption">{w.text}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section talk">
+    <Contact text="For a role, a project, or a conversation about product design." />
+  </section>
+</Base>
 
 <style>
-  .intro {
-    padding-top: clamp(2rem, 5vw, 3.5rem);
+  .section { display: flex; flex-direction: column; align-items: center; padding: 0 var(--gutter); }
+  .hero { padding-top: 120px; padding-bottom: 48px; }
+  .hero-content { display: flex; flex-direction: column; gap: 16px; }
+  .highlight { display: flex; align-items: center; gap: 10px; padding-top: 4px; font-size: 14px; line-height: 1.5; }
+  .dot { width: 8px; height: 8px; border-radius: 999px; background: var(--accent); flex: none; }
+  .open-to-roles {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 32px;
+    border-top: 1px solid var(--line);
   }
-  .h1 {
-    max-width: 21ch;
-  }
-
-  .about {
+  .callout-title { display: flex; align-items: center; gap: 10px; }
+  .mark {
     display: grid;
-    grid-template-columns: 185px 1fr;
-    gap: clamp(1.5rem, 4vw, 3rem);
-    margin-top: clamp(2.5rem, 6vw, 4.5rem);
-  }
-  .facts {
-    display: grid;
-    gap: 1.25rem;
-    align-content: start;
-    margin: 0;
-  }
-  .facts dt {
-    color: var(--text-secondary);
-  }
-  .facts dd {
-    margin: 0.25rem 0 0;
-  }
-  .bio {
-    display: grid;
-    align-content: start;
-    gap: 1rem;
-    max-width: 800px;
-    line-height: 1.6;
-  }
-
-  .stats {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 2rem;
-    margin-top: clamp(2.5rem, 5vw, 3.5rem);
-    padding: clamp(2rem, 4vw, 3rem) 0 0;
-    border-top: 1px solid var(--line-accent);
-    list-style: none;
-  }
-  .stats li {
-    display: grid;
-    gap: 0.5rem;
-    align-content: start;
-  }
-  .number {
-    font-family: var(--font-serif);
-    font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
-    line-height: 1.2;
-    letter-spacing: -0.04em;
-    font-variant-numeric: tabular-nums;
-  }
-  .label {
-    max-width: 16em;
-    font-size: var(--fs-small);
-    line-height: 1.5;
-    color: var(--text-secondary);
-  }
-
-  .button {
-    display: inline-block;
-    margin-top: clamp(2.5rem, 5vw, 3.5rem);
-    padding: 0.625rem 1.25rem;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
     background: var(--accent);
     color: #fff;
-    font-size: var(--fs-small);
+    font-size: 12px;
+    font-weight: 400;
+  }
+  .cv-link { display: flex; align-items: center; gap: 4px; padding-top: 4px; font-size: 14px; line-height: 1.5; }
+
+  .stack-l { display: flex; flex-direction: column; gap: 28px; align-items: center; }
+  .selected-work { padding-top: 64px; padding-bottom: 64px; }
+  .header-col { display: flex; }
+  .experience { padding-top: 64px; padding-bottom: 32px; }
+  .experience .stack-l { align-items: stretch; }
+  .jobs { display: flex; flex-direction: column; gap: 24px; }
+
+  .more-work { padding-top: 48px; padding-bottom: 48px; }
+  .more-content { display: flex; flex-direction: column; gap: 20px; }
+  .more-list { list-style: none; padding: 0; border-bottom: 1px solid var(--line); }
+  .more-list li { border-top: 1px solid var(--line); }
+  .more-list a {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 16px 0;
+    color: var(--text);
     text-decoration: none;
-    transition: background-color 0.2s ease;
   }
-  .button:hover {
-    background: #9c0000;
-  }
-
-  .work {
-    display: grid;
-    gap: 2rem;
-    padding-top: clamp(5rem, 9vw, 7rem);
-    padding-bottom: clamp(4rem, 8vw, 7rem);
-  }
-  .cards {
-    display: grid;
-    gap: 1.5rem;
-  }
-
-  @media (max-width: 809.98px) {
-    .about {
-      grid-template-columns: 1fr;
-    }
-    .stats {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
+  .more-list a:hover .heading-s { text-decoration: underline; }
+  .talk { padding-top: 48px; }
 </style>

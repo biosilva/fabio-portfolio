@@ -1,0 +1,259 @@
+---
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import Contact from "../components/Contact.astro";
+import DetailRow from "../components/DetailRow.astro";
+import Icon from "../components/Icon.astro";
+import MetaList from "../components/MetaList.astro";
+import NextCaseStudy from "../components/NextCaseStudy.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Rows from "../components/Rows.astro";
+import StepCard from "../components/StepCard.astro";
+import Zigzag from "../components/Zigzag.astro";
+
+import horizon from "../assets/images/vested-benefits/horizon.png";
+import transferOrigin from "../assets/images/vested-benefits/transfer-origin.png";
+import maritalStatus from "../assets/images/vested-benefits/marital-status.png";
+import comparison from "../assets/images/vested-benefits/strategy-comparison.png";
+import horizonShort from "../assets/images/vested-benefits/horizon-short-selected.png";
+import horizonTooShort from "../assets/images/vested-benefits/horizon-too-short.png";
+import assetsOrigin from "../assets/images/vested-benefits/assets-origin.png";
+import nextSteps from "../assets/images/vested-benefits/next-steps.png";
+import splitCheckbox from "../assets/images/vested-benefits/split-checkbox.png";
+import splitAmount from "../assets/images/vested-benefits/split-amount.png";
+
+const stages = [
+  { title: "Your situation", text: "Horizon, origin and split", state: "done" },
+  { title: "Investment strategy", text: "Risk profile and investment strategy", state: "done" },
+  { title: "Contract signing", text: "Sign with an SMS token", state: "current" },
+  { title: "Transfer assets", text: "Pre-filled transfer forms", state: "next" },
+];
+
+const flow = [
+  {
+    main: { icon: "Hourglass", step: "Step 01", title: "Your situation", text: "Investment horizon, origin of the assets and the pension fund split" },
+    branch: { icon: "Triangle Alert", step: "Check", title: "Horizon under three years", text: "All of it: the flow stops. Part of it: continue with a partial amount.", accent: true },
+  },
+  {
+    main: { icon: "Chart Pie", step: "Step 02", title: "Investment strategy", text: "Reassess risk tolerance, set deposits, one strategy for all assets" },
+    branch: { icon: "Split", step: "Choice", title: "Existing or new optimised strategy", text: "Keep the existing one if it still fits, otherwise take the new one" },
+  },
+  { main: { icon: "Signature", step: "Step 03", title: "Contract signing", text: "Review the contract bundle and sign digitally with an SMS token" } },
+  {
+    main: { icon: "Arrow Right Left", step: "Step 04", title: "Transfer assets", text: "Details of the previous institution and pre-filled forms" },
+    branch: { icon: "Building 2", step: "Route", title: "Transfer route", text: "From a pension fund or another foundation; later screens adapt" },
+  },
+  { main: { icon: "Circle Check", step: "Done", title: "Onboarded", text: "Vested benefits join the portfolio switcher", accent: true } },
+];
+---
+<Base
+  title="Onboarding existing users to vested benefits — Fábio Silva"
+  description="Case study: onboarding existing True Wealth users to the new vested benefits product, with one investment strategy across all assets, a long-term fit check and a guided pension transfer."
+>
+  <article class="page">
+    <header class="col">
+      <PageHeader current="True Wealth" title="Onboarding existing users to vested benefits" subtitle="One investment strategy, now with a pension product." />
+      <MetaList items={[["Role", "Product Designer"], ["Client", "True Wealth"], ["Year", "2026"]]} />
+    </header>
+
+    <div class="col-wide">
+      <div class="diagram filled hero-visual" role="img" aria-label="Vested benefits onboarding: four stages, about 15 minutes. Your situation and investment strategy are done, contract signing is next, then transfer assets.">
+        <span class="pill detail"><Icon name="Clock 3" size={14} strokeWidth={2} />Vested benefits · 4 stages, about 15 minutes</span>
+        <ol class="stages">
+          {stages.map((s, i) => (
+            <>
+              {i > 0 && <li class:list={["connector", { done: stages[i - 1].state === "done" && s.state !== "next" }]} aria-hidden="true"><span></span></li>}
+              <li class:list={["stage", s.state]}>
+                <span class="status ui">{s.state === "done" ? <Icon name="Check" size={16} strokeWidth={2} /> : i + 1}</span>
+                <span class="stage-text">
+                  <span class="card-title">{s.title}</span>
+                  <span class="detail">{s.text}</span>
+                </span>
+              </li>
+            </>
+          ))}
+        </ol>
+      </div>
+    </div>
+
+    <section class="col">
+      <Rows>
+        <DetailRow label="About" value="Vested benefits hold pension capital when you leave a pension fund. True Wealth added the product, and existing users open it inside the app." />
+        <DetailRow label="In brief" value="Design the onboarding for existing users, while every user keeps one investment strategy." />
+        <DetailRow label="Impact" value="Just released. The first users completed the full onboarding, including the asset transfer." />
+      </Rows>
+    </section>
+
+    <section class="col stack">
+      <h2 class="heading-m">Existing users needed a way in, not a second onboarding</h2>
+      <p class="body">Vested benefits joined untied assets and pillar 3a. For existing users, opening it had to feel like a continuation of what they already had.</p>
+      <Rows>
+        <DetailRow label="One strategy, always" value="One strategy covers all assets, now including vested benefits." />
+        <DetailRow label="Check the fit first" value="The flow asks about the investment horizon first, so nobody goes through it for the wrong product." />
+        <DetailRow label="Make the transfer manageable" value="The flow guides users through the transfer and prepares the forms." />
+      </Rows>
+    </section>
+
+    <section class="col stack">
+      <h2 class="heading-m">I designed the flow and tested it with three interested users</h2>
+      <p class="body">I designed the onboarding flow for existing users and tested it internally, then with three existing customers who had shown interest in a survey. I weighed their feedback and found solutions for what held up. I iterated most on the first and last steps, checking the fit and the transfer, since one decides whether users can continue and the other moves the money. I also designed how vested benefits change the dashboard.</p>
+    </section>
+
+    <div class="col-wide">
+      <Zigzag steps={[
+        { src: horizon, alt: "Question: how long do you plan to invest the vested benefits?" },
+        { src: transferOrigin, alt: "Question: where would you like to transfer your pension assets from?" },
+        { src: maritalStatus, alt: "Question: what is your current marital status?" },
+      ]} />
+    </div>
+
+    <section class="col stack">
+      <h2 class="heading-m">One strategy, even when it has to change</h2>
+      <div class="prose body">
+        <p>The hard requirement: every user has a single investment strategy. For existing users, that strategy may need to change to include vested benefits, or be replaced by a new optimised one.</p>
+        <p>The flow makes that change clear. Users reassess their risk tolerance, as regulation requires.</p>
+        <p>To make this as clear as possible, I framed risk tolerance in the context of financial planning, in two phases: growth and consumption. Users can redefine deposits for their existing products. This step took the most iterations with the team.</p>
+      </div>
+      <Rows bottomLine={false}>
+        <DetailRow muted label="Ruled out" statement="Keep the new strategy, no comparison" value="The initial direction. Vested benefits can be a large sum that calls for lower risk than free assets or pillar 3a. Without a comparison, users couldn’t see what one strategy across all their products would mean." />
+        <DetailRow muted label="Chosen" statement="Current vs. new strategy, side by side" value="After the financial planning step, users whose existing and new strategies differ significantly choose between them, comparing risk, diversification and a 25-year projection. One strategy still covers everything, but users decide with the full picture." />
+      </Rows>
+    </section>
+
+    <div class="col-wide">
+      <div class="diagram filled comparison">
+        <Image src={comparison} alt="Projected result: the current strategy compared with the new one over 25 years" widths={[560, 1120]} sizes="(min-width: 700px) 560px, 100vw" />
+      </div>
+    </div>
+
+    <section class="col stack">
+      <h2 class="heading-m">Four stages, about 15 minutes</h2>
+      <div class="prose body">
+        <p>An intro screen presents the product. A summary then shows the four stages and how long they take.</p>
+        <p>Only the first stage can end the flow. Once the strategy is confirmed and the contract signed, the transfer forms are prepared and vested benefits appear in the portfolio switcher.</p>
+      </div>
+    </section>
+
+    <div class="col-wide">
+      <div class="diagram flow">
+        {flow.map((r, i) => (
+          <>
+            {i > 0 && <div class="flow-row down" aria-hidden="true"><span class="flow-arrow"><Icon name="Arrow Down" size={16} /></span></div>}
+            <div class="flow-row">
+              <StepCard row {...r.main} />
+              {r.branch && <span class="flow-arrow side" aria-hidden="true"><Icon name="Arrow Right" size={16} /></span>}
+              {r.branch && <StepCard row branch {...r.branch} />}
+            </div>
+          </>
+        ))}
+      </div>
+    </div>
+
+    <section class="col stack">
+      <h2 class="heading-m">Three decisions that keep the flow short</h2>
+    </section>
+
+    <section class="col stack-s">
+      <h3 class="heading-s">The fit check comes first</h3>
+      <div class="prose body">
+        <p>The first question checks the investment horizon, with three answers: all of it for more than three years, only part of it, or none of it.</p>
+        <p>If the horizon is too short, a screen explains why and the flow stops. If only part is short-term, users continue with a partial amount.</p>
+        <p>The check comes first, so nobody spends time on a product that doesn’t fit.</p>
+        <p>In testing, this question wasn’t fully clear, so I refined it. Much of the feedback was about wording, so we reviewed the content carefully until every question was clear and sharp.</p>
+      </div>
+    </section>
+
+    <div class="col-wide">
+      <Zigzag steps={[
+        { src: horizonShort, alt: "Horizon question with “less than three years” selected" },
+        { src: horizonTooShort, alt: "Screen explaining the investment horizon is too short" },
+      ]} />
+    </div>
+
+    <section class="col stack-s">
+      <h3 class="heading-s">Only the transfer route that applies</h3>
+      <div class="prose body">
+        <p>Users say early whether the money comes from a pension fund or another vested benefits foundation. Later steps only show what applies to them.</p>
+        <p>At the end, the flow prepares a pre-filled transfer form with three next steps: sign it, send it, and wait for the assets to be invested. A transfer can take a few weeks.</p>
+      </div>
+    </section>
+
+    <div class="col-wide">
+      <Zigzag steps={[
+        { src: assetsOrigin, alt: "Question: where do the pension assets come from?" },
+        { src: nextSteps, alt: "Next steps: sign the transfer form, send it and wait for the assets" },
+      ]} />
+    </div>
+
+    <section class="col stack-s">
+      <h3 class="heading-s">The recommended split is one checkbox</h3>
+      <div class="prose body">
+        <p>Money from a pension fund can be split into two parts. That allows staggered withdrawals at retirement and can lower taxes. It’s recommended, so it’s a checkbox that is easy to accept.</p>
+        <p>The exact split comes later, with 50/50 as the starting point, or users leave it to their previous pension fund.</p>
+      </div>
+    </section>
+
+    <div class="col-wide">
+      <Zigzag steps={[
+        { src: splitCheckbox, alt: "Checkbox to split the pension fund capital" },
+        { src: splitAmount, alt: "Determining the split between the two vested benefits accounts" },
+      ]} />
+    </div>
+
+    <section class="col stack">
+      <h2 class="heading-m">Results</h2>
+      <p class="body">The first users have completed the full onboarding, including the asset transfer, the last step, which needs action from a pension fund or a vested benefits foundation. All parts of the flow work together. We’re now looking at the steps where users take longer, to understand the blockers and improve them step by step, while measuring adoption and collecting feedback on the flow.</p>
+    </section>
+
+    <section class="col stack">
+      <h2 class="heading-m">What I learned</h2>
+      <p class="body">In a pension product, the words matter as much as the flow. Most of the test feedback was about wording, and getting it clear and sharp took as much care as the screens.</p>
+    </section>
+
+    <NextCaseStudy title="Pipe design system" href="/pipe_design_system" />
+    <Contact />
+  </article>
+</Base>
+
+<style>
+  /* Hero: the four stages */
+  .hero-visual { justify-content: center; gap: 28px; min-height: 540px; padding: 56px 40px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px;
+    border-radius: 999px; background: var(--panel-alt); border: 1px solid var(--line);
+  }
+  .stages { list-style: none; padding: 0; width: 100%; max-width: 440px; }
+  .stage {
+    display: flex; align-items: center; gap: 16px; padding: 18px 20px;
+    background: var(--panel-alt); border: 1px solid var(--line); border-radius: 14px;
+  }
+  .stage.next { background: var(--panel); }
+  .stage.next .card-title { color: var(--text-secondary); }
+  .stage-text { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+  .status {
+    flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 999px;
+  }
+  .done .status { background: var(--success); color: #fff; }
+  .current .status { border: 1.5px solid var(--text); }
+  .next .status { background: var(--panel-alt); color: var(--text-secondary); }
+  .connector { height: 16px; padding-left: 36px; display: flex; }
+  .connector span { width: 1px; background: var(--line); }
+  .connector.done span { background: var(--success); }
+
+  .comparison { padding: 56px 48px; }
+  .comparison :global(img) { width: 100%; max-width: 560px; height: auto; }
+
+  /* Flow diagram: main steps on the left, branches on the right */
+  .flow { gap: 10px; align-items: stretch; }
+  .flow-row { display: grid; grid-template-columns: 1fr 16px 1fr; gap: 0 18px; align-items: center; }
+  .flow-row :global(.step-card) { align-self: stretch; }
+  .flow-row.down { grid-template-columns: 1fr 16px 1fr; }
+  .flow-row.down .flow-arrow { grid-column: 1; }
+
+  @media (max-width: 809.98px) {
+    .hero-visual { min-height: 0; padding: 32px 16px; }
+    .stage { padding: 14px 16px; }
+    .flow-row, .flow-row.down { grid-template-columns: 1fr; gap: 10px; }
+    .flow-arrow.side { display: none; }
+  }
+</style>

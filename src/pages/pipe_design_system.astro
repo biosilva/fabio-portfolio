@@ -1,0 +1,138 @@
+---
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import Contact from "../components/Contact.astro";
+import Demo from "../components/Demo.astro";
+import DetailRow from "../components/DetailRow.astro";
+import MetaList from "../components/MetaList.astro";
+import NextCaseStudy from "../components/NextCaseStudy.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Rows from "../components/Rows.astro";
+import Slideshow from "../components/Slideshow.astro";
+import StepGrid from "../components/StepGrid.astro";
+import WidgetsLoadingDemo from "../components/demos/WidgetsLoadingDemo";
+
+import inputFields from "../assets/images/pipe/input-fields.png";
+import doczButton from "../assets/images/pipe/docz-button.png";
+---
+<Base
+  title="Leading Pipe, one design system for banking and trading — Fábio Silva"
+  description="Case study: Pipe, the design system I led at ti&m. Over 30 component groups in Figma and code, used across the Banking Suite and Trading Workbench."
+>
+  <article class="page">
+    <header class="col">
+      <PageHeader current="ti&m" title="Leading Pipe, one design system for banking and trading" subtitle="One source of truth for designing and building banking and trading products." />
+      <MetaList items={[["Role", "Design system lead"], ["Company", "ti&m"], ["Used in", "Banking Suite, Trading Workbench"]]} />
+    </header>
+
+    <div class="col-wide">
+      <Demo padding="56px" phonePadding="20px">
+        <div class="wide-only widgets-all"><WidgetsLoadingDemo client:visible style={{ width: "100%", height: "100%" }} /></div>
+        <div class="phone-only widgets-left"><WidgetsLoadingDemo client:visible layout="left" style={{ width: "100%", height: "100%" }} /></div>
+      </Demo>
+    </div>
+
+    <section class="col">
+      <Rows>
+        <DetailRow label="About" value="Pipe is ti&m’s design system for products and digital experiences. It brings together code, design tools, guidelines and a community of contributors." />
+        <DetailRow label="In brief" value="Give designers and developers one shared source of truth, so the product can grow without losing consistency." />
+        <DetailRow label="Impact" value="Used by teams across the banking and trading suites and shipped with every sale. One system in design and development made building features much faster." />
+      </Rows>
+    </section>
+
+    <section class="col stack">
+      <h2 class="heading-m">A growing product and team needed one place to build from</h2>
+      <p class="body">Banking Suite was growing, and so was the team. That set three goals.</p>
+      <Rows bottomLine={false}>
+        <DetailRow label="Reuse work" value="Design and build each component once, then use it across products." />
+        <DetailRow label="Stay consistent" value="Keep design and code aligned as Banking Suite grew." />
+        <DetailRow label="Onboard faster" value="Help new designers and developers get up to speed." />
+      </Rows>
+    </section>
+
+    <section class="col stack">
+      <h2 class="heading-m">I started Pipe from scratch and led it</h2>
+      <p class="body">I built it to be reused across products: first Banking Suite, later Trading Suite. I designed every atom, molecule and organism in Figma, and kept docz in sync with it.</p>
+    </section>
+
+    <section class="col stack">
+      <h2 class="heading-m">Built bottom-up, from atoms to pages</h2>
+      <div class="prose body">
+        <p>We built Pipe on atomic design: atoms combine into molecules and organisms, then into templates and pages. Four principles guided it: consistent, reusable, accessible and robust.</p>
+        <p>I went all in on atomic design. For a design system, building up from the smallest parts is the most logical and efficient approach.</p>
+      </div>
+    </section>
+
+    <div class="col-wide">
+      <StepGrid label="Atomic design" steps={[
+        { icon: "Atom", step: "Step 01", title: "Atoms", text: "Colours, type, icons and spacing" },
+        { icon: "Component", step: "Step 02", title: "Molecules", text: "Small groups, like a labelled input" },
+        { icon: "Boxes", step: "Step 03", title: "Organisms", text: "Sections, like forms, tables and navigation" },
+        { icon: "Layout Template", step: "Step 04", title: "Templates", text: "Page layouts with placeholder content" },
+        { icon: "Files", step: "Step 05", title: "Pages", text: "Real screens with real content", accent: true },
+      ]} />
+    </div>
+
+    <div class="col-wide">
+      <div class="diagram filled">
+        <div class="input-crop wide-only">
+          <Image src={inputFields} alt="Pipe input field components and their states" widths={[800, 1221]} sizes="784px" />
+        </div>
+        <div class="input-column phone-only">
+          <Image src={inputFields} alt="Pipe input field components and their states" widths={[1221]} sizes="1140px" />
+        </div>
+      </div>
+    </div>
+
+    <section class="col stack">
+      <h2 class="heading-m">Figma for designers, docz for developers</h2>
+      <div class="prose body">
+        <p>Designers worked in Figma: one shared library that was always up to date, with comments and documentation in the same place.</p>
+        <p>Developers documented the components in docz.</p>
+      </div>
+      <Rows bottomLine={false}>
+        <DetailRow muted label="Ruled out" statement="Storybook" value="Compared for the developer documentation." />
+        <DetailRow muted label="Chosen" statement="docz" value="The developers’ call: built on Gatsby, and easy to set up and maintain." />
+      </Rows>
+    </section>
+
+    <div class="col-wide">
+      <div class="diagram filled wide-desktop">
+        <Image src={doczButton} alt="The Button component documented in docz, with variants and properties" widths={[800, 1600]} sizes="784px" />
+      </div>
+      <Slideshow class="below-desktop" image={doczButton} source="regions" regions={["50, 93, 1134, 1342", "1284, 201, 1276, 1126"]} imageHeight={520} padding={32} label="Pipe Button component documentation" />
+    </div>
+
+    <section class="col stack">
+      <h2 class="heading-m">Over 30 component groups, one reference</h2>
+      <p class="body">Pipe grew to over 30 component groups, from foundations, buttons and forms to trading widgets and mobile components for iOS and Android. Each one lived in docz with its variants and properties, so design and development worked from the same reference.</p>
+    </section>
+
+    <section class="col stack">
+      <h2 class="heading-m">Results</h2>
+      <p class="body">Teams across the banking and trading suites built on Pipe, and it shipped with every sale of either product, for a faster and consistent setup. Teams welcomed it: they didn’t have to think about style and layout, they just used it. With the same system in place in design and in development, they could focus on the feature itself and ship it much faster.</p>
+    </section>
+
+    <section class="col stack">
+      <h2 class="heading-m">What I learned</h2>
+      <p class="body">Building the system was the easier part. The bigger challenge was making it part of how the company worked, moving from project thinking to product thinking: meeting each product’s needs, rolling out changes, and bringing improvements from products back into the system.</p>
+    </section>
+
+    <NextCaseStudy title="Pillar 3a retirement" href="/3a_retirement" />
+    <Contact />
+  </article>
+</Base>
+
+<style>
+  .widgets-all { width: 100%; aspect-ratio: 1.79; }
+  .widgets-left { width: 100%; max-width: 312px; aspect-ratio: 0.58; }
+
+  .input-crop { width: 100%; max-width: 763px; aspect-ratio: 763 / 306; overflow: hidden; }
+  .input-crop :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .input-column { position: relative; width: 100%; max-width: 310px; aspect-ratio: 310 / 666.5; overflow: hidden; }
+  .input-column :global(img) { position: absolute; top: 0; left: 0; width: 366.7%; max-width: none; height: auto; }
+
+  .wide-desktop :global(img) { width: 100%; max-width: 784px; height: auto; }
+  @media (max-width: 1199.98px) { .wide-desktop { display: none; } }
+  @media (min-width: 1200px) { .below-desktop { display: none; } }
+</style>
