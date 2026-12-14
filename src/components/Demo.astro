@@ -1,0 +1,33 @@
+---
+/**
+ * Bordered panel that holds one of the animated demos (React islands).
+ * Pass the animation through the default slot.
+ */
+interface Props {
+  padding?: string;
+  phonePadding?: string;
+  class?: string;
+}
+const { padding = "48px", phonePadding = "32px 16px", class: className } = Astro.props;
+---
+<div class:list={["demo", className]} style={`--pad:${padding};--pad-phone:${phonePadding}`}>
+  <slot />
+</div>
+
+<style>
+  .demo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: var(--pad);
+    background: var(--background);
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+  @media (max-width: 809.98px) {
+    .demo { padding: var(--pad-phone); }
+  }
+</style>

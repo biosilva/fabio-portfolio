@@ -1,0 +1,45 @@
+---
+import Button from "./Button.astro";
+import { contact } from "../data/site";
+
+interface Props {
+  heading?: string;
+  text?: string;
+}
+const {
+  heading = "Let’s talk.",
+  text = "I’m open to Product Designer roles, remote or in Switzerland. Happy to walk you through my work in more detail.",
+} = Astro.props;
+---
+<footer class="contact col">
+  <h2 class="heading-l">{heading}</h2>
+  <p class="body-secondary">{text}</p>
+  <div class="buttons">
+    <Button href={`mailto:${contact.email}`}>Email me</Button>
+    <Button href={contact.cv} variant="secondary" newTab>View CV</Button>
+  </div>
+  <div class="links">
+    <a class="link ui-link" href={`mailto:${contact.email}`}>Email</a>
+    <a class="link ui-link" href={contact.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+    <a class="link ui-link" href={contact.cv} target="_blank" rel="noopener">CV</a>
+  </div>
+  <p class="copyright footnote">© {new Date().getFullYear()} Fábio Silva · Zug, Switzerland</p>
+</footer>
+
+<style>
+  .contact {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 48px;
+  }
+  .buttons { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 0 4px; }
+  .links { display: flex; gap: 20px; padding-top: 8px; }
+  .ui-link { font-size: 14px; line-height: 1.4; }
+  .copyright {
+    width: 100%;
+    margin-top: 40px;
+    padding: 40px 0 48px;
+    border-top: 1px solid var(--line);
+  }
+</style>

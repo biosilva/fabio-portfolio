@@ -1,0 +1,80 @@
+---
+import Base from "../layouts/Base.astro";
+import Contact from "../components/Contact.astro";
+import DetailRow from "../components/DetailRow.astro";
+import Figure from "../components/Figure.astro";
+import MetaList from "../components/MetaList.astro";
+import NextCaseStudy from "../components/NextCaseStudy.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Rows from "../components/Rows.astro";
+import Slideshow from "../components/Slideshow.astro";
+
+import hero from "../assets/images/doorz/hero.png";
+import find from "../assets/images/doorz/find.png";
+import booking from "../assets/images/doorz/booking.png";
+---
+<Base
+  title="Founding doorz, a startup platform for booking experiences — Fábio Silva"
+  description="Case study: doorz, a sharing platform for leisure experiences. User research, journeys, prototypes and usability tests, through to the native iOS app and desktop."
+>
+  <article class="page">
+    <header class="col">
+      <PageHeader current="doorz" title="Founding doorz, a startup platform for booking experiences" subtitle="A platform for finding and booking experiences, designed end to end." />
+      <MetaList items={[["Role", "Founder & Product Designer"], ["Client", "doorz"], ["Year", "2016"]]} />
+    </header>
+
+    <div class="col-wide">
+      <Figure src={hero} variant="hero" eager alt="The doorz website and app" />
+    </div>
+
+    <section class="col">
+      <Rows>
+        <DetailRow label="About" value="doorz is a sharing platform for leisure experiences: yoga, language lessons, music sessions, city tours and more, offered by private people or companies." />
+        <DetailRow label="In brief" value="Make experiences easy to find and book, and easy to offer." />
+        <DetailRow label="Impact" value="A native iOS app and a desktop website, with booking in three steps. About 10 partners and 50 users." />
+      </Rows>
+    </section>
+
+    <section class="col stack">
+      <h2 class="heading-m">I founded doorz to make experiences easy to book and to offer</h2>
+      <p class="body">Yoga, language lessons, city tours: experiences were offered by private people and companies alike. doorz brought the people who offer them and the people looking for them onto one platform.</p>
+    </section>
+
+    <section class="col stack">
+      <h2 class="heading-m">As founder, I owned the whole product</h2>
+      <p class="body">As founder, I owned the whole product: user research, journeys, prototypes and usability tests, and every interface, from the native iOS app to desktop.</p>
+    </section>
+
+    <div class="col-wide">
+      <Figure class="wide-only" src={find} alt="doorz app screens for finding an experience" />
+      <Slideshow class="phone-only" image={find} source="split" columns={3} sliceRatio={0.4618} label="doorz find screens" />
+    </div>
+
+    <section class="col stack">
+      <h2 class="heading-m">Three steps to book, on purpose</h2>
+      <div class="prose body">
+        <p>The platform has two sides: partners who offer experiences, and customers who look for them. One person can be both.</p>
+        <p>We based decisions on our first partners and users, and built the features they needed for the way they actually used the platform.</p>
+        <p>Clarity and ease guided every decision. Booking takes three steps: review the details, pay, and get a ticket saved under Bookings. Three was the right number: short, but long enough to build trust and show everything people need.</p>
+      </div>
+    </section>
+
+    <div class="col-wide">
+      <Figure class="wide-only" src={booking} alt="doorz booking flow: details, payment and ticket" />
+      <Slideshow class="phone-only" image={booking} source="split" columns={3} sliceRatio={0.4618} label="doorz booking flow screens" />
+    </div>
+
+    <section class="col stack">
+      <h2 class="heading-m">Results</h2>
+      <p class="body">A native iOS app and a desktop website, where booking an experience takes three steps. doorz reached about 10 partners and 50 users. It ended because it didn’t gain enough traction to expand.</p>
+    </section>
+
+    <section class="col stack">
+      <h2 class="heading-m">What I learned</h2>
+      <p class="body">doorz grew from one belief: only moments truly matter. Building it as a founder taught me to own every part of a product, from the first research to the last screen.</p>
+    </section>
+
+    <NextCaseStudy title="True Wealth app redesign" href="/redesign_tw" />
+    <Contact />
+  </article>
+</Base>

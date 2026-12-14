@@ -1,0 +1,58 @@
+---
+import Icon from "./Icon.astro";
+/**
+ * Card used in the process diagrams: icon box, small step label, title, text.
+ * - accent: red icon (used for the final step)
+ * - branch: darker card for a side path (check, choice, route)
+ * - row: icon on the left of the text instead of above
+ */
+interface Props {
+  icon: string;
+  step: string;
+  title: string;
+  text: string;
+  accent?: boolean;
+  branch?: boolean;
+  row?: boolean;
+  padding?: string;
+}
+const { icon, step, title, text, accent, branch, row, padding = "20px" } = Astro.props;
+---
+<div class:list={["step-card", { branch, row }]} style={`--card-pad:${padding}`}>
+  <span class:list={["icon-box", { accent }]}><Icon name={icon} size={20} /></span>
+  <div class="step-text">
+    <p class="overline">{step}</p>
+    <h3 class="heading-s">{title}</h3>
+    <p class="detail">{text}</p>
+  </div>
+  <slot />
+</div>
+
+<style>
+  .step-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: var(--card-pad);
+    background: var(--panel-alt);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+  .step-card.row { flex-direction: row; }
+  .step-card.branch { background: var(--panel); }
+  .icon-box {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    color: var(--text);
+  }
+  .branch .icon-box { background: var(--panel-alt); }
+  .icon-box.accent { color: var(--accent); }
+  .step-text { display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1; }
+</style>

@@ -1,0 +1,67 @@
+---
+import Base from "../layouts/Base.astro";
+import Contact from "../components/Contact.astro";
+import DetailRow from "../components/DetailRow.astro";
+import ExperienceItem from "../components/ExperienceItem.astro";
+import Rows from "../components/Rows.astro";
+import SectionHeader from "../components/SectionHeader.astro";
+---
+<Base
+  title="About — Fábio Silva"
+  description="Fábio Silva, product designer in Zug, Switzerland: 12 years designing investing, banking and trading products."
+  nav="about"
+>
+  <div class="page">
+    <header class="col stack">
+      <p class="footnote">About · Based in Zug, Switzerland</p>
+      <h1 class="title">Product designer making complex products feel simple.</h1>
+      <p class="subtitle">For 12 years I’ve turned complex, data-heavy requirements into clear products, mostly in wealth management, banking and trading. That ranges from a 35’000-user investment app at True Wealth to white-label banking and trading suites at ti&amp;m. I work closely with product and engineering, build on design systems, and use AI tools daily to move faster.</p>
+    </header>
+
+    <section class="col group" aria-label="Experience">
+      <SectionHeader label="Experience" />
+      <div class="jobs">
+        <ExperienceItem date="2022 — Now" role="Product Designer · True Wealth AG, Zürich">
+          <ul>
+            <li>Own the end-to-end design of a digital investment app (35’000 users, CHF 3 billion AUM), working daily with product owners and developers in an agile team.</li>
+            <li>Redesigned the entire app to scale for new products, cutting client-service questions by 25%.</li>
+            <li>Raised completion of funding and recurring payments from 25% to 50%, through usability testing and iteration.</li>
+            <li>Led concept-to-launch design of Pillar 3a accounts (Swiss retirement savings), the Child portfolio and Vested benefits, bringing in 10% of new customers within 6 months.</li>
+            <li>Built and maintain the design system, keeping app and web consistent and speeding up design-to-dev handover.</li>
+            <li>Used Claude Design to prototype pages such as documents (statements, tax documents), cutting design time from days to hours.</li>
+          </ul>
+        </ExperienceItem>
+        <ExperienceItem date="2019 — 2022" role="Senior Interaction Designer · ti&m AG, Zürich">
+          <ul>
+            <li>Designed the full-fledged white-label Banking and Trading Suites, built in-house to meet the needs of future clients.</li>
+            <li>Built the shared design system that let us adapt flows and branding to each new client in a couple of hours instead of months.</li>
+          </ul>
+        </ExperienceItem>
+        <ExperienceItem date="2019" role="Co-founder · LivXP, Zürich" description="Designed the native app and brand language for event creators and end users." />
+        <ExperienceItem date="2016 — 2019" role="Founder · doorz GmbH, Zürich" description="Designed and took to market a platform and iOS app, from discovering an experience to writing a review." />
+        <ExperienceItem date="2014 — 2019" role="Interaction Designer · ti&m AG, Zürich" description="Designed end-to-end responsive platforms with stakeholders and developers, running usability tests and concept workshops." />
+        <ExperienceItem date="2012 — 2014" role="Earlier roles · Zürich / Porto" description="Branding Designer, Scholtysik & Partner AG (2014), and Freelance Graphic Designer: branding concepts, logotypes, websites and print." />
+      </div>
+    </section>
+
+    <section class="col group" aria-label="Education and skills">
+      <SectionHeader label="Education & skills" />
+      <Rows>
+        <DetailRow label="Education">
+          <p>Master’s in Multimedia Design, University of Coimbra, 2012 – 2014</p>
+          <p>Bachelor’s in Multimedia Design, University of Coimbra, 2008 – 2012</p>
+        </DetailRow>
+        <DetailRow label="Core skills" value="Product design, UX design, UI design, user flows, information architecture, visual design, motion design, design systems, prototyping & wireframing, interactive prototyping, usability testing, accessibility (WCAG), Agile & Scrum, HTML & CSS" />
+        <DetailRow label="Tools" value="Figma, Claude & Claude Design, Adobe Creative Suite, Sketch, Jira & Confluence, Google Workspace, Microsoft Teams" />
+        <DetailRow label="Languages" value="Portuguese (native), English (proficient), German (conversational), Spanish (basic)" />
+      </Rows>
+    </section>
+
+    <Contact />
+  </div>
+</Base>
+
+<style>
+  .group { display: flex; flex-direction: column; gap: 28px; }
+  .jobs { display: flex; flex-direction: column; gap: 32px; }
+</style>

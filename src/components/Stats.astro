@@ -1,0 +1,31 @@
+---
+/** Key numbers strip (e.g. "25% → 50%"). */
+interface Props {
+  items: [number: string, caption: string][];
+}
+const { items } = Astro.props;
+---
+<div class="stats">
+  {items.map(([n, c]) => (
+    <div class="stat">
+      <p class="number">{n}</p>
+      <p class="caption">{c}</p>
+    </div>
+  ))}
+</div>
+
+<style>
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 16px;
+    padding-top: 16px;
+  }
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-top: 14px;
+    border-top: 1px solid var(--text);
+  }
+</style>

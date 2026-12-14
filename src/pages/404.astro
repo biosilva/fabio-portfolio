@@ -1,0 +1,26 @@
+---
+import Base from "../layouts/Base.astro";
+import Button from "../components/Button.astro";
+---
+<Base
+  title="Page not found — Fábio Silva"
+  description="This page doesn’t exist. Head back to the homepage or browse all case studies."
+  noIndex
+>
+  <div class="page not-found">
+    <div class="col stack">
+      <p class="footnote">404 · Page not found</p>
+      <h1 class="title">This page doesn’t exist.</h1>
+      <p class="subtitle">It may have moved, or the link has a typo. Head back to the homepage, or browse all case studies.</p>
+      <div class="actions">
+        <Button href="/">Back to home</Button>
+        <Button href="/work" variant="secondary">See all work</Button>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .not-found { min-height: 80vh; padding-bottom: 160px; }
+  .actions { display: flex; gap: 8px; padding-top: 20px; }
+</style>

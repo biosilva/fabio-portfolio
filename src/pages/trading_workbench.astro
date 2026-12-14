@@ -1,202 +1,152 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import CaseStudy from "../components/CaseStudy.astro";
-import CaseHero from "../components/CaseHero.astro";
+import Base from "../layouts/Base.astro";
+import Contact from "../components/Contact.astro";
+import DetailRow from "../components/DetailRow.astro";
 import Figure from "../components/Figure.astro";
-import Intro from "../components/Intro.astro";
-import SectionHeader from "../components/SectionHeader.astro";
-import FeatureColumns from "../components/FeatureColumns.astro";
-import FeatureBox from "../components/FeatureBox.astro";
-import NextProject from "../components/NextProject.astro";
-import Icon from "../components/Icon.astro";
+import MetaList from "../components/MetaList.astro";
+import NextCaseStudy from "../components/NextCaseStudy.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Rows from "../components/Rows.astro";
+import Slideshow from "../components/Slideshow.astro";
 
 import hero from "../assets/images/trading-workbench/hero.png";
-import wireframe1 from "../assets/images/trading-workbench/wireframe-1.png";
-import wireframe2 from "../assets/images/trading-workbench/wireframe-2.png";
-import wireframe3 from "../assets/images/trading-workbench/wireframe-3.png";
-import wireframe4 from "../assets/images/trading-workbench/wireframe-4.png";
-import prototype from "../assets/images/trading-workbench/prototype.png";
-import dark1 from "../assets/images/trading-workbench/dashboard-dark-1.png";
-import dark2 from "../assets/images/trading-workbench/dashboard-dark-2.png";
-import dashboards from "../assets/images/trading-workbench/dashboards.png";
+import wireframe from "../assets/images/trading-workbench/wireframe.png";
+import widgets from "../assets/images/trading-workbench/widgets.png";
 import dragAndDrop from "../assets/images/trading-workbench/drag-and-drop.png";
-import atAGlance from "../assets/images/trading-workbench/at-a-glance.png";
+import instrument from "../assets/images/trading-workbench/instrument.png";
 import mobile from "../assets/images/trading-workbench/mobile.png";
-
-const wireframes = [
-  { src: wireframe1, alt: "Wireframe: portfolio overview dashboard" },
-  { src: wireframe2, alt: "Wireframe: dashboard with widget areas highlighted" },
-  { src: wireframe3, alt: "Wireframe: empty dashboard ready for widgets" },
-  { src: wireframe4, alt: "Wireframe: market overview" },
-];
+import vz1 from "../assets/images/trading-workbench/vz-wireframe-1.png";
+import vz2 from "../assets/images/trading-workbench/vz-wireframe-2.png";
+import vz3 from "../assets/images/trading-workbench/vz-wireframe-3.png";
+import vz4 from "../assets/images/trading-workbench/vz-wireframe-4.png";
+import finalDashboard from "../assets/images/trading-workbench/final-dashboard.png";
+import finalMarket from "../assets/images/trading-workbench/final-market.png";
 ---
-
-<BaseLayout
-  title="Trading Workbench: designing a trading platform for VZ — Fábio Silva"
+<Base
+  title="Designing Trading Workbench, a trading platform for beginners and professionals — Fábio Silva"
   description="Case study: designing Trading Workbench, a responsive trading platform with real-time data and customisable dashboards, built at ti&m and delivered to VZ."
 >
-  <CaseHero
-    title="Trading Workbench: a trading platform for beginners and professionals"
-    lead="Market information and trading, brought closer to everyday banking. A responsive platform with real-time data and fully customisable dashboards, designed at ti&m and delivered to VZ."
-    meta="Senior Interaction Designer · VZ, via ti&m · 2021"
-  />
+  <article class="page">
+    <header class="col">
+      <PageHeader current="ti&m · VZ" title="Designing Trading Workbench, a trading platform for beginners and professionals" subtitle="Markets and banking in one place." />
+      <MetaList items={[["Role", "Senior Interaction Designer"], ["Client", "VZ, via ti&m"], ["Year", "2021"]]} />
+    </header>
 
-  <CaseStudy>
-    <div class="section stack">
-      <Figure src={hero} alt="Trading Workbench portfolio overview dashboard" priority />
-      <Intro
-        items={[
-          {
-            label: "About",
-            text: "Trading Workbench is a responsive trading platform for banks, built at ti&m for beginners and professionals alike. It covers portfolio monitoring, a real-time market overview, detailed instrument views and trade execution, with several markets to browse and watchlists to build. We delivered it to VZ.",
-          },
-          {
-            label: "In brief",
-            text: "Bring market information and trading closer to everyday banking, in one platform that works for beginners and professionals.",
-          },
-          {
-            label: "Impact",
-            text: "A trading platform delivered to VZ, with real-time data, customisable dashboards and a mobile version for use on the go. Users gave good feedback.",
-          },
-        ]}
-      />
+    <div class="col-wide">
+      <Figure src={hero} variant="hero" eager alt="Trading Workbench dashboard with portfolio, market and watchlist widgets" />
     </div>
 
-    <section class="section stack">
-      <SectionHeader eyebrow="Goals" title="Where it all began.">
-        <p>
-          The brief was to bring market prices and market information closer to e-banking functions and data, in one
-          platform. The client already had an idea of the main features. We took it as a starting point, not a final
-          list.
-        </p>
-      </SectionHeader>
-      <FeatureColumns
-        items={[
-          {
-            title: "One place for markets and banking",
-            text: "Portfolio, market overview, instrument details and trading together, close to the client’s own banking data.",
-          },
-          {
-            title: "Beginners and professionals",
-            text: "A platform that is approachable for newcomers and keeps the depth experienced traders expect.",
-          },
-          {
-            title: "Everything at a glance",
-            text: "In the moment of buying or selling, users need the important information in front of them to decide.",
-          },
-        ]}
-      />
+    <section class="col">
+      <Rows>
+        <DetailRow label="About" value="A responsive trading platform built at ti&m and delivered to VZ: portfolio, market overview, instrument details and trading in one place." />
+        <DetailRow label="In brief" value="Bring market data and trading closer to everyday banking, for beginners and professionals." />
+        <DetailRow label="Impact" value="Delivered to VZ, later with a mobile version. Five VZ users found it easy to scan and act on." />
+      </Rows>
     </section>
 
-    <div class="section section--wide">
-      <div class="grid-2 wireframes">
-        {wireframes.map((w) => <Figure src={w.src} alt={w.alt} maxWidth={530} />)}
-      </div>
+    <section class="col stack">
+      <h2 class="heading-m">VZ wanted market data next to everyday banking</h2>
+      <p class="body">The client came with a list of main features. We treated it as a starting point, not a final list.</p>
+      <Rows>
+        <DetailRow label="One place for markets and banking" value="Portfolio, markets, instruments and trading, next to the client’s banking data." />
+        <DetailRow label="Beginners and professionals" value="Easy for newcomers, deep enough for experienced traders." />
+        <DetailRow label="Everything at a glance" value="When buying or selling, the key information is right there." />
+      </Rows>
+    </section>
+
+    <section class="col stack">
+      <h2 class="heading-m">I owned the dashboard, widgets and instrument view</h2>
+      <p class="body">I designed the dashboard, widgets and instrument view, and ran prototype tests with internal users and potential clients at VZ.</p>
+    </section>
+
+    <div class="col-wide">
+      <Slideshow class="wide-only" images={[vz1, vz2, vz3, vz4]} imageHeight={560} padding={48} label="VZ’s wireframes"
+        captions={["VZ’s wireframe: portfolio overview with ordering, performance and allocation.", "VZ’s wireframe: dragging an instrument onto the dashboard.", "VZ’s wireframe: an empty dashboard to fill.", "VZ’s wireframe: market overview."]} />
+      <Slideshow class="phone-only" images={[vz1, vz2, vz3, vz4]} imageHeight={230} padding={20} label="VZ’s wireframes"
+        captions={["VZ’s wireframe: portfolio overview with ordering, performance and allocation.", "VZ’s wireframe: dragging an instrument onto the dashboard.", "VZ’s wireframe: an empty dashboard to fill.", "VZ’s wireframe: market overview."]} />
     </div>
 
-    <section class="section stack">
-      <SectionHeader eyebrow="Process" title="Challenge the list, then prototype.">
-        <p>
-          The client came with an idea of the main features, and we challenged it together. We started by analysing the
-          core features, then used wireframes to visualise how everything could come together.
-        </p>
-        <p>
-          We took our time through the prototype, test and feedback phases, and only started the high-fidelity design
-          once we felt confident in the direction.
-        </p>
-        <p>
-          I designed the dashboard, widgets and instrument view, and ran the prototype tests with internal users and
-          potential clients on the VZ side.
-        </p>
-      </SectionHeader>
-      <Figure src={prototype} alt="High-fidelity prototype of the Trading Workbench dashboard" />
-    </section>
-
-    <section class="section stack">
-      <SectionHeader eyebrow="Challenge" title="A lot of data, one decision.">
-        <p>
-          A trading platform has a lot to show at once: real-time prices, charts, news, the client’s portfolio and order
-          entry. At the moment of a trade, the user needs the important parts in one glance. Three things had to work
-          together:
-        </p>
-      </SectionHeader>
-      <FeatureColumns
-        items={[
-          { text: "Give professionals the depth they expect without overwhelming beginners." },
-          { text: "Bring market data and e-banking information into one platform that feels like one product." },
-          { text: "Keep it pleasant enough to use every day." },
-        ]}
-      />
-      <Figure src={dark1} alt="Dark-theme instrument view with live charts" />
-      <Figure src={dark2} alt="Dark-theme market overview with watchlists" />
-    </section>
-
-    <section class="section stack">
-      <SectionHeader eyebrow="Solution" title="Flexible and engaging.">
-        <p>
-          The solution gives users an easy way to interact with the platform. Three ideas shaped it: personalisation,
-          interaction and a bit of fun.
-        </p>
-      </SectionHeader>
-      <div class="stack stack--tight">
-        <FeatureBox title="Dashboards that adapt to you">
-          <p slot="text">
-            Users can create and customise multiple dashboards, and choose which portfolio to show, at dashboard or
-            widget level. It suits users who keep different portfolios for different reasons: one for regular checking,
-            another for acting quickly on price changes.
-          </p>
-          <Figure src={dashboards} alt="Dashboard switcher with multiple custom dashboards" maxWidth={440} />
-        </FeatureBox>
-        <FeatureBox title="Drag and drop throughout">
-          <p slot="text">
-            Widgets can be arranged and rearranged on the dashboard, and market instruments can be added straight to a
-            watchlist. Drag and drop works across the whole platform, which makes it feel quick and fun to use.
-          </p>
-          <Figure src={dragAndDrop} alt="Dragging an instrument onto a watchlist" maxWidth={440} />
-        </FeatureBox>
-        <FeatureBox title="Everything at a glance">
-          <p slot="text">
-            Real-time valuation of the portfolio sits next to live market data: prices, news and analyses. The
-            instrument view brings performance and key information together in one place.
-          </p>
-          <Figure src={atAGlance} alt="Instrument view with performance chart and key figures" maxWidth={440} />
-        </FeatureBox>
+    <section class="col stack">
+      <h2 class="heading-m">We questioned the feature list before designing anything</h2>
+      <div class="prose body">
+        <p>We challenged the feature list with the client, then used wireframes to see how everything fits together.</p>
+        <p>We took our time with prototypes, tests and feedback, and only started high-fidelity design once the direction felt right.</p>
       </div>
     </section>
 
-    <section class="section stack">
-      <SectionHeader eyebrow="Outcome & future steps" title="Delivered, and now on the go.">
-        <p>
-          We delivered the platform to VZ. Building on the responsive web version, we later developed a mobile version
-          with reduced functionality, focused on use on the go.
-        </p>
-        <p>
-          VZ presents its trading platform publicly with real-time prices, a customisable workspace and mobile access.
-          The client’s feedback was good: users enjoyed the platform and found it easy to navigate, as beginners and as
-          professionals. Additional features followed, such as maximising widgets that hold a lot of data and matter for
-          decisions.
-        </p>
-        <p class="links">
-          <a href="https://www.vermoegenszentrum.ch/en/investments/custody-accounts-at-vz" target="_blank" rel="noopener"
-            >VZ trading platform <Icon name="arrow-up-right" size={16} /></a
-          >
-          <a href="https://www.ti8m.com/en/products/digital-banking/trading-suite" target="_blank" rel="noopener"
-            >ti&amp;m Trading <Icon name="arrow-up-right" size={16} /></a
-          >
-        </p>
-      </SectionHeader>
-      <Figure src={mobile} alt="Trading Workbench mobile screens" />
+    <div class="col-wide">
+      <Figure src={wireframe} alt="My wireframe of a dashboard with several connected widgets" caption="My wireframe: several widgets on one dashboard, and how they interact." />
+    </div>
+
+    <section class="col stack">
+      <h2 class="heading-m">Depth for professionals, without losing beginners</h2>
+      <p class="body">A trading platform shows a lot at once: prices, charts, news, portfolio and orders. At the moment of a trade, users need the important parts at a glance. The design had to give professionals depth without overwhelming beginners, and make market data and banking feel like one product.</p>
     </section>
-  </CaseStudy>
 
-  <NextProject current="trading_workbench" />
-</BaseLayout>
+    <div class="col-wide">
+      <Slideshow class="wide-only" images={[finalDashboard, finalMarket]} imageHeight={446} padding={48} label="Trading Workbench final design"
+        captions={["Final design: the dashboard in dark mode.", "Final design: market overview in dark mode."]} />
+      <Slideshow class="phone-only" images={[finalDashboard, finalMarket]} imageHeight={176} padding={20} label="Trading Workbench final design"
+        captions={["Final design: the dashboard in dark mode.", "Final design: market overview in dark mode."]} />
+    </div>
 
-<style>
-  .wireframes {
-    gap: clamp(1rem, 2vw, 1.5rem);
-  }
-  .wireframes :global(img) {
-    border: 1px solid var(--line);
-  }
-</style>
+    <section class="col stack">
+      <h2 class="heading-m">Designed for decisions made on the spot</h2>
+      <p class="body">Three ideas shaped the solution: personalisation, interaction and a bit of fun.</p>
+    </section>
+
+    <section class="col stack-s">
+      <h3 class="heading-s">A dashboard for every purpose</h3>
+      <p class="body">Users create several dashboards: one for a quick daily check, another for reacting to price changes.</p>
+      <Rows bottomLine={false}>
+        <DetailRow muted label="Ruled out" statement="One portfolio at a time" value="It limited what users could do with the platform." />
+        <DetailRow muted label="Chosen" statement="Several dashboards, widgets users pick" value="Each dashboard or widget can show a different portfolio. Letting users choose which widgets they see was my decision." />
+      </Rows>
+    </section>
+
+    <div class="col-wide">
+      <Figure src={widgets} alt="Choosing which widgets appear on a dashboard" caption="Users pick the widgets for each dashboard." />
+    </div>
+
+    <section class="col">
+      <Rows>
+        <DetailRow label="Drag and drop throughout" value="Arrange widgets freely and drop instruments straight into a watchlist. It makes the platform feel quick." />
+      </Rows>
+    </section>
+
+    <div class="col-wide">
+      <Figure src={dragAndDrop} alt="Dragging an instrument from the search list into a widget" caption="Drag an instrument from the list straight into a widget." />
+    </div>
+
+    <section class="col">
+      <Rows>
+        <DetailRow label="Key facts in one place" value="Portfolio value sits next to live prices, news and analyses. The instrument view puts performance and key facts in one place." />
+      </Rows>
+    </section>
+
+    <div class="col-wide">
+      <Figure src={instrument} alt="Instrument details with price, performance and analyses" caption="Instrument details: price, performance and analyses in one place." />
+    </div>
+
+    <section class="col stack">
+      <h2 class="heading-m">Results</h2>
+      <div class="prose body">
+        <p>We delivered the platform to VZ and later added a mobile version for use on the go.</p>
+        <p>Five users from VZ tested it. They found it easy to navigate, easy to scan and, most importantly, easy to act on the spot. New features followed, such as maximising data-heavy widgets.</p>
+      </div>
+    </section>
+
+    <div class="col-wide">
+      <Figure class="wide-only" src={mobile} alt="Three phone screens: dashboard, market overview and potential buy list" caption="The mobile version: dashboard, market overview and potential buy list." />
+      <Slideshow class="phone-only" image={mobile} source="split" columns={3} sliceRatio={0.4674} label="Trading Workbench mobile screens" caption="The mobile version: dashboard, market overview and potential buy list." />
+    </div>
+
+    <section class="col stack">
+      <h2 class="heading-m">What I learned</h2>
+      <p class="body">I learned how trading works, and how much data people need to decide quickly: several widgets at once, and search results you can drag straight into a widget to get information immediately.</p>
+    </section>
+
+    <NextCaseStudy title="Banking Suite & eLounge" href="/bankingsuite_elounge" />
+    <Contact />
+  </article>
+</Base>

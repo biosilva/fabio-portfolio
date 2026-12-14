@@ -1,0 +1,13 @@
+---
+/** Wrapper for a list of DetailRow. */
+interface Props {
+  bottomLine?: boolean;
+}
+const { bottomLine = true } = Astro.props;
+---
+<div class:list={["rows", { "bottom-line": bottomLine }]}><slot /></div>
+
+<style>
+  .rows { display: flex; flex-direction: column; padding-top: 8px; }
+  .bottom-line { border-bottom: 1px solid var(--line); }
+</style>

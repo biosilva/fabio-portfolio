@@ -1,153 +1,259 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import CaseStudy from "../components/CaseStudy.astro";
-import CaseHero from "../components/CaseHero.astro";
+import Base from "../layouts/Base.astro";
+import Contact from "../components/Contact.astro";
+import DetailRow from "../components/DetailRow.astro";
 import Figure from "../components/Figure.astro";
-import Intro from "../components/Intro.astro";
-import SectionHeader from "../components/SectionHeader.astro";
-import FeatureColumns from "../components/FeatureColumns.astro";
-import FeatureBox from "../components/FeatureBox.astro";
-import NextProject from "../components/NextProject.astro";
+import Icon from "../components/Icon.astro";
+import MetaList from "../components/MetaList.astro";
+import NextCaseStudy from "../components/NextCaseStudy.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Rows from "../components/Rows.astro";
+import Slideshow from "../components/Slideshow.astro";
 
 import hero from "../assets/images/banking-suite/hero.png";
-import eloungeDesktop from "../assets/images/banking-suite/elounge-desktop.png";
-import processDiagram from "../assets/images/banking-suite/process-diagram.png";
-import twoApps from "../assets/images/banking-suite/two-apps.png";
-import sizeSpeedSync from "../assets/images/banking-suite/size-speed-sync.png";
-import compare1 from "../assets/images/banking-suite/compare-1.png";
-import compare2 from "../assets/images/banking-suite/compare-2.png";
+import screens from "../assets/images/banking-suite/screens.png";
+import appBankingSuite from "../assets/images/banking-suite/app-banking-suite.png";
+import appCic from "../assets/images/banking-suite/app-cic.png";
+import eloungeMobile from "../assets/images/banking-suite/elounge-mobile.png";
+import bankingSuiteMobile from "../assets/images/banking-suite/banking-suite-mobile.png";
 import darkMode from "../assets/images/banking-suite/dark-mode.png";
 ---
-
-<BaseLayout
-  title="Banking Suite & eLounge: award-winning e-banking — Fábio Silva"
+<Base
+  title="Designing Banking Suite & eLounge, award-winning e-banking for CIC — Fábio Silva"
   description="Case study: Banking Suite and eLounge, a modular white-label e-banking platform for bank CIC that won Best of Swiss Web and Best of Swiss Apps 2020."
 >
-  <CaseHero
-    title="Banking Suite & eLounge: an award-winning e-banking platform for bank CIC"
-    lead="What started as an e-banking project for bank CIC became a product. Banking Suite is a modular, white-label platform built to scale to other banks, delivered alongside eLounge, CIC’s own e-banking. Winner of Best of Swiss Web and Best of Swiss Apps 2020."
-    meta="Senior Interaction Designer · bank CIC, via ti&m · 2020"
-  />
+  <article class="page">
+    <header class="col">
+      <PageHeader current="ti&m · CIC" title="Designing Banking Suite & eLounge, award-winning e-banking for CIC" subtitle="One platform, two products, delivered in 10 months." />
+      <MetaList items={[["Role", "Senior Interaction Designer"], ["Client", "CIC, via ti&m"], ["Year", "2020"]]} />
+    </header>
 
-  <CaseStudy>
-    <div class="section stack">
-      <Figure src={hero} alt="Banking Suite account overview with balance chart and transactions" priority />
-      <Intro
-        items={[
-          {
-            label: "About",
-            text: "Two projects in parallel: Banking Suite, a sellable white-label product, and eLounge, the tailored e-banking for CIC.",
-          },
-          {
-            label: "In brief",
-            text: "Keep two large projects moving together, in sync and async, without losing speed.",
-          },
-          {
-            label: "Impact",
-            text: "An award-winning platform in 10 months, with a modular setup the bank keeps extending.",
-          },
-        ]}
-      />
+    <div class="col-wide">
+      <Figure src={hero} variant="hero" eager alt="Banking Suite e-banking dashboard on desktop" />
     </div>
 
-    <section class="section stack">
-      <SectionHeader eyebrow="Goals" title="Where it all began.">
-        <p>
-          CIC came to us wanting a full-fledged e-banking. From ti&amp;m’s side, we saw a bigger opportunity: build it as
-          a product, Banking Suite, that could later be sold to other banks.
-        </p>
-      </SectionHeader>
-      <Figure src={eloungeDesktop} alt="eLounge investment overview in CIC branding" />
+    <section class="col">
+      <Rows>
+        <DetailRow label="About" value="Two projects in parallel: Banking Suite, a white-label product for any bank, and eLounge, CIC’s own e-banking." />
+        <DetailRow label="In brief" value="Keep two large projects moving together without losing speed." />
+        <DetailRow label="Impact" value="Delivered in 10 months. Best of Swiss Web and Best of Swiss Apps 2020." />
+      </Rows>
     </section>
 
-    <section class="section stack">
-      <SectionHeader
-        eyebrow="Process"
-        title="Scope came from workshops with the bank, the approach from Design Thinking, and delivery from two-week sprints."
-      />
-      <FeatureColumns
-        items={[
-          {
-            title: "Two projects, hand in hand.",
-            text: "The platform had to let users do almost anything, at any time: check accounts and transactions, bank across institutions with multibanking, and manage rights for private and company users. The challenge was deciding which features to include and how to structure them so the product stayed clear despite its breadth. To define the scope, we ran dozens of workshops together with the bank, bringing together requirements and product owners from both CIC and ti&m.",
-          },
-          {
-            title: "Kick-off: the ti&m garage.",
-            text: "We started in ti&m’s garage, the UX phase before development, and worked with Design Thinking: a set of methods marked by user orientation, visualisation, simulation, and an iterative, often exploratory way of working. Its five stages gave the phase its shape: empathise, define, ideate, prototype, test. We began with interviews with experts, contextual inquiry, and personas and scenarios, to understand the users and frame the problem. Mind mapping and storyboards helped us generate and shape ideas. Prototypes and tests then ran as a loop, so ideas were checked early instead of assumed. The storyboard became the basis for the roadmap, which we defined together with the bank at the start of the project.",
-          },
-          {
-            title: "Sprint by sprint.",
-            text: "Development then ran in two-week sprints, following Scrum. Each sprint began with backlog grooming and sprint planning (user stories and tasks), and with a “definition of done” agreed up front. Unit tests and usability tests ran during the sprint, which closed with a review and a retrospective. After every sprint, CIC formally signed off the results against that definition of done, then had time to flag detail corrections, which went into the next sprint. The rhythm was designed so that a new product could roll out on the platform every six weeks.",
-          },
-        ]}
-      />
-      <Figure
-        src={processDiagram}
-        alt="Process diagram: Garage (Design Thinking from empathy to tested ideas), Sprints (two-week cycles signed off by the bank), Launch (a new product every six weeks)"
-      />
-      <div class="grid-2 two-boxes">
-        <FeatureBox title="Banking Suite" layout="stack">
-          <p slot="text">
-            We built the functionality and, on the front end, a white label based on a design system, so the product can
-            be restyled for other banks and scale. See Pipe project (availabe soon).
-          </p>
-        </FeatureBox>
-        <FeatureBox title="eLounge for bank CIC" layout="stack">
-          <p slot="text">
-            Built in close collaboration with the bank, which agreed requirements, design and functionality with us and
-            signed off every sprint.
-          </p>
-        </FeatureBox>
+    <section class="col stack">
+      <h2 class="heading-m">CIC asked for an e-banking. We built a product for any bank</h2>
+      <p class="body">At ti&amp;m, we saw a bigger opportunity than one bank’s e-banking: build it once as a white label, so other banks could restyle and reuse it.</p>
+    </section>
+
+    <section class="col stack">
+      <h2 class="heading-m">I led the interaction design and built Pipe alongside</h2>
+      <div class="prose body">
+        <p>I joined after the initial user research and led the interaction design and user experience for end users. I took part in the early user tests of the main flows, and designed every desktop and mobile screen for both Banking Suite and eLounge.</p>
+        <p>Alongside the screens, I built <a href="/pipe_design_system">Pipe</a>, a design system for both, which made changes faster and kept the two versions easy to compare.</p>
       </div>
-      <Figure src={twoApps} alt="Banking Suite mobile app in dark theme next to the eLounge app in CIC branding" />
     </section>
 
-    <section class="section stack">
-      <SectionHeader eyebrow="Challenge" title="Size, speed and sync.">
-        <p>
-          Two large projects had to move forward at once. That meant keeping Banking Suite and eLounge in step, keeping
-          ideas aligned in sync when it mattered and async when it didn’t, and not losing speed along the way.
-        </p>
-      </SectionHeader>
-      <Figure
-        src={sizeSpeedSync}
-        alt="Illustrations: Size — two large projects; Speed — both moving forward sprint by sprint; Sync — aligned on ideas, async when needed"
-      />
+    <div class="col-wide">
+      <Figure src={screens} alt="Banking Suite screens: accounts, payments and portfolio" />
+    </div>
+
+    <section class="col stack">
+      <h2 class="heading-m">The hard part was choosing what to include</h2>
+      <div class="prose body">
+        <p>Users needed to do almost anything, at any time: check accounts, bank across institutions and manage rights for private and company users. The hard part was choosing what to include and keeping it clear. We defined the scope in dozens of workshops with product owners from CIC and ti&amp;m.</p>
+        <p>My position throughout: keep features general in the white label, so other clients could use them later. Building features only for one client would undermine the point of a white label.</p>
+      </div>
     </section>
 
-    <section class="section stack">
-      <SectionHeader eyebrow="Solution" title="One platform, two expressions">
-        <p>
-          The same functionality shows up in both: Banking Suite as the neutral, white-label product, and eLounge as
-          CIC's branded e-banking. Compare them below.
-        </p>
-      </SectionHeader>
-      <Figure src={compare1} alt="eLounge mobile screens in CIC red: investments, quick access and accounts" />
-      <Figure src={compare2} alt="Banking Suite mobile screens in neutral white-label styling" />
+    <section class="col stack-s">
+      <h3 class="heading-s">Prototypes and tests before any code</h3>
+      <p class="body">We started in ti&amp;m’s garage, the UX phase before development. Interviews, personas and storyboards helped us understand users and shape ideas. Prototypes and tests ran in a loop, so ideas were checked early. The storyboard became the roadmap we agreed with the bank.</p>
     </section>
 
-    <section class="section stack">
-      <SectionHeader eyebrow="Outcome & future steps" title="Delivered and still evolving.">
-        <p>
-          The initial platform was delivered in 10 months and won Best of Swiss Web and Best of Swiss Apps 2020. Its
-          modular setup has let the bank keep adding features: a robo-advisor, multibanking, digital identification, an
-          open banking connection and a module for external asset managers. I also explored a dark-mode direction
-          (mobile preview below) as a look at where the platform could go next.
-        </p>
-      </SectionHeader>
-      <Figure src={darkMode} alt="Dark-mode exploration of the wealth overview on a phone" />
+    <section class="col stack-s">
+      <h3 class="heading-s">A new product every six weeks</h3>
+      <p class="body">Development ran in two-week Scrum sprints, with a definition of done agreed up front. After every sprint, CIC signed off the results and flagged corrections for the next one. The rhythm allowed a new product on the platform every six weeks.</p>
     </section>
-  </CaseStudy>
 
-  <NextProject current="bankingsuite_elounge" />
-</BaseLayout>
+    <div class="col-wide">
+      <div class="diagram">
+        <ol class="cards process">
+          <li class="visual-card">
+            <div class="visual">
+              <div class="chips">
+                {["Empathise", "Define", "Ideate", "Prototype"].map((c) => <span class="chip footnote">{c}</span>)}
+              </div>
+              <span class="loop footnote accent-text"><Icon name="Refresh Ccw" size={13} />test &amp; refine</span>
+            </div>
+            <div class="visual-text">
+              <h3 class="heading-s">Garage</h3>
+              <p class="detail">Design Thinking: from empathy to tested ideas</p>
+            </div>
+          </li>
+          <li class="flow-arrow" aria-hidden="true"><Icon name="Chevron Right" size={18} /></li>
+          <li class="visual-card">
+            <div class="visual">
+              <div class="ring"><span class="label">2 weeks</span><span class="footnote">per sprint</span></div>
+              <div class="cycle footnote">Plan <Icon name="Chevron Right" size={11} /> Build &amp; test <Icon name="Chevron Right" size={11} /> Sign-off</div>
+            </div>
+            <div class="visual-text">
+              <h3 class="heading-s">Sprints</h3>
+              <p class="detail">Two-week cycles, signed off by the bank</p>
+            </div>
+          </li>
+          <li class="flow-arrow" aria-hidden="true"><Icon name="Chevron Right" size={18} /></li>
+          <li class="visual-card">
+            <div class="visual">
+              <div class="sprint-row">
+                <span class="sprint footnote">2w</span><Icon name="Chevron Right" size={10} />
+                <span class="sprint footnote">2w</span><Icon name="Chevron Right" size={10} />
+                <span class="sprint footnote">2w</span><Icon name="Chevron Right" size={10} />
+                <span class="accent-text live"><Icon name="Circle Check" size={26} /></span>
+              </div>
+              <p class="footnote">3 sprints = 6 weeks · Live</p>
+            </div>
+            <div class="visual-text">
+              <h3 class="heading-s">Launch</h3>
+              <p class="detail">A new product can roll out every six weeks</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <section class="col">
+      <Rows>
+        <DetailRow label="Banking Suite" value="A white label built on a design system, so other banks can restyle and reuse it." />
+        <DetailRow label="eLounge for bank CIC" value="Built closely with the bank, which signed off every sprint." />
+      </Rows>
+    </section>
+
+    <div class="col-wide">
+      <div class="phones wide-only">
+        <Figure src={appBankingSuite} alt="Banking Suite mobile app" />
+        <Figure src={appCic} alt="CIC mobile app" />
+      </div>
+      <Slideshow class="phone-only" images={[appBankingSuite, appCic]} label="Banking Suite and CIC mobile apps" />
+    </div>
+
+    <section class="col stack">
+      <h2 class="heading-m">Two large projects, kept in step</h2>
+      <p class="body">Two large projects had to move at once. We kept Banking Suite and eLounge in step, aligned live when it mattered and async when it didn’t, without losing speed.</p>
+    </section>
+
+    <div class="col-wide">
+      <div class="diagram">
+        <div class="cards three">
+          <div class="visual-card">
+            <div class="visual">
+              <div class="scope s1"><div class="scope s2"><div class="scope s3"><div class="scope s4"></div></div></div></div>
+            </div>
+            <div class="visual-text">
+              <h3 class="heading-s">Size</h3>
+              <p class="detail">Two large projects: Banking Suite and eLounge</p>
+            </div>
+          </div>
+          <div class="visual-card">
+            <div class="visual speed">
+              {["Banking Suite", "eLounge"].map((p) => (
+                <div class="track"><span class="footnote">{p}</span><span class="chevrons"><Icon name="Chevron Right" size={16} /><Icon name="Chevron Right" size={16} /><Icon name="Chevron Right" size={16} /></span></div>
+              ))}
+            </div>
+            <div class="visual-text">
+              <h3 class="heading-s">Speed</h3>
+              <p class="detail">Both moving forward, sprint by sprint</p>
+            </div>
+          </div>
+          <div class="visual-card">
+            <div class="visual">
+              <div class="projects">
+                <span class="tag footnote">Banking Suite</span>
+                <span class="flow-arrow"><Icon name="Arrow Left Right" size={16} /></span>
+                <span class="tag footnote">eLounge</span>
+              </div>
+              <div class="chips"><span class="chip footnote">Live</span><span class="chip footnote">Async</span></div>
+            </div>
+            <div class="visual-text">
+              <h3 class="heading-s">Sync</h3>
+              <p class="detail">Aligned on ideas, async when needed</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="col stack">
+      <h2 class="heading-m">Shared structure, CIC’s own look</h2>
+      <p class="body">Banking Suite is the neutral white label, eLounge is CIC’s branded e-banking.</p>
+      <Rows bottomLine={false}>
+        <DetailRow muted label="Shared" statement="Navigation structure and overall layout" value="The same in Banking Suite and eLounge." />
+        <DetailRow muted label="Different" statement="Design" value="eLounge follows CIC’s brand guidelines." />
+        <DetailRow muted label="Different" statement="A few features" value="Built only for CIC. I argued to keep features general wherever possible, so other banks could reuse them." />
+      </Rows>
+    </section>
+
+    <div class="col-wide pair">
+      <Figure class="wide-only" variant="pair" src={eloungeMobile} alt="CIC eLounge mobile screens" />
+      <Slideshow class="phone-only" image={eloungeMobile} source="split" columns={3} sliceRatio={0.471} label="CIC eLounge mobile screens" />
+      <Figure class="wide-only" variant="pair" src={bankingSuiteMobile} alt="Banking Suite mobile screens" />
+      <Slideshow class="phone-only" image={bankingSuiteMobile} source="split" columns={3} sliceRatio={0.471} label="Banking Suite mobile screens" />
+    </div>
+
+    <section class="col stack">
+      <h2 class="heading-m">Results</h2>
+      <p class="body">Delivered in 10 months and awarded Best of Swiss Web and Best of Swiss Apps 2020. The modular setup let the bank keep adding features, such as a robo-advisor, multibanking, digital identification and open banking. Later, we added a dark mode, designed specifically for CIC.</p>
+    </section>
+
+    <section class="col stack">
+      <h2 class="heading-m">What I learned</h2>
+      <p class="body">I learned the difference between building a product and delivering a project: keeping the two in sync, and making decisions for the good of the product while keeping the client aligned.</p>
+    </section>
+
+    <div class="col-wide">
+      <Figure src={darkMode} alt="eLounge in dark mode, designed for CIC" />
+    </div>
+
+    <NextCaseStudy title="Vested benefits onboarding" href="/vested_benefits_onboarding" />
+    <Contact />
+  </article>
+</Base>
 
 <style>
-  .two-boxes {
-    gap: 1rem;
+  .cards { list-style: none; padding: 0; display: flex; gap: 10px; width: 100%; }
+  .cards > .visual-card { flex: 1; min-width: 0; }
+  .cards.three { gap: 12px; }
+  .process > .flow-arrow { height: 192px; }
+  .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+  .loop { display: inline-flex; align-items: center; gap: 6px; }
+  .ring {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    width: 92px; height: 92px; border-radius: 999px; border: 1px solid var(--text-secondary);
   }
-  .two-boxes > :global(*) {
-    height: 100%;
-    align-items: start;
+  .cycle { display: flex; align-items: center; gap: 4px; }
+  .cycle :global(.icon), .sprint-row :global(.icon) { color: var(--text-secondary); }
+  .sprint-row { display: flex; align-items: center; gap: 4px; }
+  .sprint {
+    display: grid; place-items: center; width: 28px; height: 28px; border-radius: 999px;
+    background: var(--panel-alt); border: 1px solid var(--line); color: var(--text);
+  }
+  .live { display: flex; }
+
+  .scope { display: flex; flex-direction: column; justify-content: flex-end; border: 1px solid var(--text-secondary); border-radius: 4px; }
+  .s1 { width: 150px; height: 96px; }
+  .s2 { width: 112px; height: 72px; }
+  .s3 { width: 76px; height: 50px; }
+  .s4 { width: 42px; height: 28px; border-color: var(--accent); }
+  .speed { align-items: stretch; }
+  .track { display: flex; align-items: center; gap: 8px; }
+  .chevrons { display: flex; gap: 2px; color: var(--text-secondary); }
+  .projects { display: flex; align-items: center; gap: 10px; }
+  .tag { padding: 10px 12px; background: var(--panel-alt); border: 1px solid var(--line); border-radius: 8px; color: var(--text); }
+
+  .phones { display: flex; gap: 12px; }
+  .pair { display: flex; flex-direction: column; gap: 16px; }
+
+  @media (max-width: 809.98px) {
+    .cards { flex-direction: column; align-items: stretch; }
+    .process > .flow-arrow { height: auto; transform: rotate(90deg); }
   }
 </style>

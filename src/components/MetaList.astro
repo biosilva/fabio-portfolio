@@ -1,0 +1,33 @@
+---
+/** Role / Team / Year strip under a case study title. */
+interface Props {
+  items: [label: string, value: string][];
+}
+const { items } = Astro.props;
+---
+<dl class="meta">
+  {items.map(([label, value]) => (
+    <div class="item">
+      <dt class="overline">{label}</dt>
+      <dd class="detail">{value}</dd>
+    </div>
+  ))}
+</dl>
+
+<style>
+  .meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 16px;
+    margin: 0;
+    padding-top: 20px;
+  }
+  .item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+  dd { margin: 0; color: var(--text); }
+</style>

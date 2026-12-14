@@ -1,0 +1,40 @@
+---
+import type { ImageMetadata } from "astro";
+import MobileSlideshow from "./demos/MobileSlideshow";
+
+/**
+ * Swipeable slideshow (arrows, dots, swipe). Three ways to feed it:
+ * - images: several separate images
+ * - split:  one wide image with N phone screens side by side
+ * - regions: crop boxes ("x, y, width, height") out of one image
+ */
+interface Props {
+  label: string;
+  images?: ImageMetadata[];
+  image?: ImageMetadata;
+  source?: "images" | "split" | "regions";
+  regions?: string[];
+  columns?: number;
+  sliceRatio?: number;
+  imageHeight?: number;
+  padding?: number;
+  caption?: string;
+  captions?: string[];
+  class?: string;
+}
+const { images, image, source = images ? "images" : "split", class: className, ...rest } = Astro.props;
+const toImg = (i: ImageMetadata) => ({ src: i.src, alt: "" });
+---
+<div class:list={["slideshow", className]}>
+  <MobileSlideshow
+    client:visible
+    source={source}
+    images={images?.map(toImg)}
+    image={image ? toImg(image) : undefined}
+    {...rest}
+  />
+</div>
+
+<style>
+  .slideshow { width: 100%; }
+</style>

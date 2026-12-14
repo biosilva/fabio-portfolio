@@ -1,0 +1,41 @@
+---
+/**
+ * A labelled row: label on the left, text on the right (stacked on phones).
+ * - statement: a short bold-ish line above the text (used for decisions)
+ * - muted: grey label (used for "Ruled out", "Chosen", …)
+ * - slot: rich content instead of `value`
+ */
+interface Props {
+  label: string;
+  value?: string;
+  statement?: string;
+  muted?: boolean;
+}
+const { label, value, statement, muted } = Astro.props;
+const hasSlot = Astro.slots.has("default");
+---
+<div class="row">
+  <p class:list={["label", { muted }]}>{label}</p>
+  <div class="value">
+    {statement && <p class="statement">{statement}</p>}
+    {value && <p class="detail">{value}</p>}
+    {hasSlot && <div class="rich detail"><slot /></div>}
+  </div>
+</div>
+
+<style>
+  .row {
+    display: flex;
+    gap: 24px;
+    padding: 16px 0;
+    border-top: 1px solid var(--line);
+  }
+  .row > .label { flex: 0 0 160px; }
+  .value { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  .statement { font-size: 16px; line-height: 1.5; }
+  .rich :global(p + p) { margin-top: 8px; }
+  @media (max-width: 809.98px) {
+    .row { flex-direction: column; gap: 6px; }
+    .row > .label { flex: none; }
+  }
+</style>

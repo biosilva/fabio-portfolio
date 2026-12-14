@@ -1,0 +1,110 @@
+---
+import Base from "../layouts/Base.astro";
+import Contact from "../components/Contact.astro";
+import Demo from "../components/Demo.astro";
+import DetailRow from "../components/DetailRow.astro";
+import Figure from "../components/Figure.astro";
+import MetaList from "../components/MetaList.astro";
+import NextCaseStudy from "../components/NextCaseStudy.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Rows from "../components/Rows.astro";
+import Slideshow from "../components/Slideshow.astro";
+import WheelOfFortuneDemo from "../components/demos/WheelOfFortuneDemo";
+
+import wheel from "../assets/images/migrolino/wheel.png";
+import dice from "../assets/images/migrolino/dice.png";
+import theme1 from "../assets/images/migrolino/theme-1.png";
+import theme2 from "../assets/images/migrolino/theme-2.png";
+---
+<Base
+  title="Designing Jubiläums Couponing, daily games that bring shoppers back — Fábio Silva"
+  description="Case study: designing and animating Wheel of Fortune and Shake the Dice, two daily games for the migrolino anniversary app, built at ti&m."
+>
+  <article class="page">
+    <header class="col">
+      <PageHeader current="ti&m · migrolino" title="Designing Jubiläums Couponing, daily games that bring shoppers back" subtitle="Two small games that gave people a reason to open the app every day." />
+      <MetaList items={[["Role", "Interaction Designer"], ["Client", "migrolino, via ti&m"]]} />
+    </header>
+
+    <div class="col-wide">
+      <Demo phonePadding="24px 12px">
+        <div class="wheel-demo"><WheelOfFortuneDemo client:visible style={{ width: "100%", height: "100%" }} /></div>
+      </Demo>
+    </div>
+
+    <section class="col">
+      <Rows>
+        <DetailRow label="About" value="migrolino is a Swiss convenience store chain. For its 10th anniversary, it launched an app with new discount coupons every week." />
+        <DetailRow label="In brief" value="Design and animate two daily games, plus prize illustrations and an animated onboarding." />
+        <DetailRow label="Impact" value="Customers came back every day. Awarded by Best of Swiss Apps and the Digital Economy Award." />
+      </Rows>
+    </section>
+
+    <section class="col stack">
+      <h2 class="heading-m">A reason to open the app every day</h2>
+      <p class="body">Weekly coupons gave people a reason to visit once a week. The games had to make the app engaging and pleasant, and give people a reason to come back the next day.</p>
+    </section>
+
+    <section class="col stack">
+      <h2 class="heading-m">I storyboarded, animated and tuned both games</h2>
+      <p class="body">I created a storyboard for each game and animated both. Testing them on several devices, I refined the touch, feel and timing. I also drew the prize illustrations and animated the onboarding.</p>
+    </section>
+
+    <section class="col stack">
+      <h2 class="heading-m">Two games, a new chance every day</h2>
+      <div class="prose body">
+        <p>“Wheel of Fortune” spins and stops on a win, a loss or another try.</p>
+        <p>“Shake the Dice” starts when you shake the phone. The moment the dice settle is the most exciting part.</p>
+        <p>Whatever the result, users can play again the next day. The prize changes from time to time.</p>
+        <p>Both games map something physical to the phone: a wheel you spin, dice you shake.</p>
+      </div>
+    </section>
+
+    <div class="col-wide">
+      <Figure class="wide-only" src={wheel} alt="Wheel of Fortune: start, win and second-chance screens" />
+      <Slideshow class="phone-only" image={wheel} source="split" columns={3} sliceRatio={0.4618} label="migrolino wheel of fortune: start, win and second-chance screens" />
+    </div>
+
+    <div class="col-wide">
+      <Figure class="wide-only" src={dice} alt="Shake the Dice game screens" />
+      <Slideshow class="phone-only" image={dice} source="split" columns={3} sliceRatio={0.4618} label="migrolino dice game screens" />
+    </div>
+
+    <section class="col stack">
+      <h2 class="heading-m">Seasonal themes kept the games fresh</h2>
+      <p class="body">We added themes for key dates, like Christmas ornaments and new colours, so the games felt fresh while the mechanics stayed the same.</p>
+    </section>
+
+    <div class="col-wide">
+      <div class="phones wide-only">
+        <Figure src={theme1} alt="Christmas theme of the wheel of fortune" />
+        <Figure src={theme2} alt="Christmas theme of the dice game" />
+      </div>
+      <Slideshow class="phone-only" images={[theme1, theme2]} label="migrolino seasonal themes" />
+    </div>
+
+    <section class="col stack">
+      <h2 class="heading-m">Results</h2>
+      <div class="prose body">
+        <p>A small app that people opened every day to try their luck.</p>
+        <p>Awarded by Best of Swiss Apps and the Digital Economy Award.</p>
+      </div>
+    </section>
+
+    <section class="col stack">
+      <h2 class="heading-m">What I learned</h2>
+      <p class="body">I sharpened my animation skills and learned how people actually play. Timing is everything: each part can’t be too long or too short.</p>
+    </section>
+
+    <NextCaseStudy title="doorz.io" href="/doorz" />
+    <Contact />
+  </article>
+</Base>
+
+<style>
+  .wheel-demo { width: 300px; height: 625px; }
+  .phones { display: flex; gap: 12px; }
+  @media (max-width: 809.98px) {
+    .wheel-demo { width: 250px; height: 521px; }
+  }
+</style>

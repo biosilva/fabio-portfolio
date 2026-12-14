@@ -1,0 +1,50 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+/**
+ * Screens laid out left, right, left… joined by a line, to show a flow.
+ * Used in the vested benefits case study.
+ */
+interface Props {
+  steps: { src: ImageMetadata; alt: string }[];
+}
+const { steps } = Astro.props;
+---
+<div class="diagram filled zigzag">
+  {steps.map((s, i) => (
+    <>
+      {i > 0 && (
+        <div class:list={["connector", i % 2 === 1 ? "to-right" : "to-left"]} aria-hidden="true">
+          <span class="a"></span><span class="b"></span>
+        </div>
+      )}
+      <div class:list={["screen", { right: i % 2 === 1 }]}>
+        <Image src={s.src} alt={s.alt} widths={[420, 840]} sizes="420px" />
+      </div>
+    </>
+  ))}
+</div>
+
+<style>
+  .zigzag { --w: min(420px, 75%); align-items: stretch; padding: 56px 48px; }
+  .screen { width: var(--w); }
+  .screen.right { margin-left: auto; }
+  .screen :global(img) { width: 100%; height: auto; }
+  .connector {
+    display: flex;
+    flex-direction: column;
+    width: calc(100% - var(--w));
+  }
+  .connector span { display: block; height: 32px; border-color: var(--text-secondary); border-style: solid; border-width: 0; }
+  .to-right { margin-left: calc(var(--w) / 2); }
+  .to-right .a { border-left-width: 1px; border-bottom-width: 1px; }
+  .to-right .b { border-right-width: 1px; }
+  .to-left { margin-left: calc(var(--w) / 2); }
+  .to-left .a { border-right-width: 1px; border-bottom-width: 1px; }
+  .to-left .b { border-left-width: 1px; }
+  @media (max-width: 809.98px) {
+    .zigzag { padding: 24px 16px; }
+    .connector span { height: 20px; }
+  }
+</style>

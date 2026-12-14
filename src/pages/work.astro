@@ -1,0 +1,47 @@
+---
+import Base from "../layouts/Base.astro";
+import Button from "../components/Button.astro";
+import Contact from "../components/Contact.astro";
+import ProjectGrid from "../components/ProjectGrid.astro";
+import SectionHeader from "../components/SectionHeader.astro";
+import { selectedWork, moreWork } from "../data/projects";
+import { contact } from "../data/site";
+---
+<Base
+  title="Work — Fábio Silva"
+  description="All case studies by Fábio Silva, product designer: investing, trading, banking, pensions, retail and startups."
+  nav="work"
+>
+  <div class="page">
+    <header class="col stack">
+      <h1 class="title">Work</h1>
+      <p class="subtitle">All case studies, from banking and trading to pensions, retail and startups.</p>
+    </header>
+
+    <div class="all">
+      <section class="col-wide group" aria-label="Selected work">
+        <div class="col">
+          <SectionHeader label="Selected work">
+            <Button href={contact.cv} variant="secondary" newTab>View CV</Button>
+          </SectionHeader>
+        </div>
+        <ProjectGrid projects={selectedWork} eager />
+      </section>
+
+      <section class="col-wide group" aria-label="More work">
+        <div class="col">
+          <SectionHeader label="More work" />
+        </div>
+        <ProjectGrid projects={moreWork} />
+      </section>
+    </div>
+
+    <Contact />
+  </div>
+</Base>
+
+<style>
+  .all { display: flex; flex-direction: column; align-items: center; gap: 96px; width: 100%; }
+  .group { display: flex; flex-direction: column; align-items: center; gap: 28px; }
+  .group > .col { display: flex; }
+</style>

@@ -1,0 +1,141 @@
+---
+import Base from "../layouts/Base.astro";
+import Contact from "../components/Contact.astro";
+import Demo from "../components/Demo.astro";
+import DetailRow from "../components/DetailRow.astro";
+import MetaList from "../components/MetaList.astro";
+import NextCaseStudy from "../components/NextCaseStudy.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Rows from "../components/Rows.astro";
+import StepGrid from "../components/StepGrid.astro";
+import TransferPlanDemo from "../components/demos/TransferPlanDemo";
+import ItsTimeDemo from "../components/demos/ItsTimeDemo";
+---
+<Base
+  title="Planning pillar 3a withdrawals for retirement — Fábio Silva"
+  description="Case study: the 3a transfer plan at True Wealth. Users reaching retirement age choose a year for each pillar 3a account, include external pension assets and get reminded when it’s time."
+>
+  <article class="page">
+    <header class="col">
+      <PageHeader current="True Wealth" title="Planning pillar 3a withdrawals for retirement" subtitle="A year for each account, and a reminder when it’s time." />
+      <MetaList items={[["Role", "Product Designer"], ["Client", "True Wealth"], ["Year", "2025"]]} />
+    </header>
+
+    <div class="col-wide">
+      <Demo phonePadding="24px 12px">
+        <div class="wide-only plan-demo"><TransferPlanDemo client:visible style={{ width: "100%", height: "100%" }} /></div>
+        <div class="phone-only crop-demo"><TransferPlanDemo client:visible crop style={{ width: "100%", height: "100%" }} /></div>
+      </Demo>
+    </div>
+
+    <section class="col">
+      <Rows>
+        <DetailRow label="About" value="Pillar 3a is Switzerland’s tax-advantaged private pension. Each account is withdrawn in full, so many people hold several and withdraw them in different years." />
+        <DetailRow label="In brief" value="Design a plan for users near retirement: a year for each 3a account, external assets in the same view, and a guided transfer when the year arrives." />
+        <DetailRow label="Impact" value="Not launched yet. In five internal user tests, people found the plan easy to set up and valued the reminder when it’s time to withdraw." />
+      </Rows>
+    </section>
+
+    <section class="col stack">
+      <h2 class="heading-m">Spreading withdrawals over years can lower the tax</h2>
+      <p class="body">Withdrawing everything at once is simple, but it can cost more in tax. We wanted users to plan the timing themselves, account by account.</p>
+      <Rows>
+        <DetailRow label="Plan account by account" value="Users choose the year each 3a account is withdrawn." />
+        <DetailRow label="See the whole picture" value="External 3a accounts sit in the same plan, so the yearly amounts are right." />
+        <DetailRow label="Act at the right moment" value="Every December, users are guided through that year’s transfer." />
+      </Rows>
+    </section>
+
+    <section class="col stack">
+      <h2 class="heading-m">I designed the entry point, the year picker and the payout chart</h2>
+      <p class="body">I designed the entry point: a pop-up shown to users approaching retirement age, though anyone can set up a plan. I designed how users assign each account to a year, and how they add external accounts to the same view. I also designed the payout chart, where users drag the bars freely to move payouts between years.</p>
+    </section>
+
+    <section class="col stack">
+      <h2 class="heading-m">A decision spread over years</h2>
+      <div class="prose body">
+        <p>Withdrawing pillar 3a is a series of decisions, often planned years ahead. Each account comes out in full, so the plan is about timing: which account, in which year.</p>
+        <p>Many users also hold 3a money elsewhere. A plan showing only True Wealth accounts would get the yearly amounts wrong.</p>
+        <p>And the rules set the frame: a transfer can start at the earliest five years before the AHV retirement age.</p>
+      </div>
+    </section>
+
+    <section class="col stack">
+      <h2 class="heading-m">From plan to payout</h2>
+    </section>
+
+    <div class="col-wide">
+      <StepGrid label="From plan to payout" steps={[
+        { icon: "Calendar Range", step: "Step 01", title: "Choose years", text: "A year for each account, external accounts included" },
+        { icon: "Clipboard Check", step: "Step 02", title: "Review plan", text: "Every account and its payout year in one overview" },
+        { icon: "Bell", step: "Step 03", title: "It’s time", text: "In the planned year, users get notified about the transfer" },
+        { icon: "Route", step: "Step 04", title: "Destination and timing", text: "Users choose where the money goes and when" },
+        { icon: "Circle Check", step: "Step 05", title: "Done", text: "Withdrawal confirmed", accent: true },
+      ]} />
+    </div>
+
+    <section class="col stack">
+      <h2 class="heading-m">Four details that make planning easier</h2>
+    </section>
+
+    <section class="col stack-s">
+      <h3 class="heading-s">Age and year side by side, so nobody does the maths</h3>
+      <div class="prose body">
+        <p>Each option shows age and calendar year, like “62 years · 2037”, so nobody has to do the maths. Users can also say they plan to work beyond retirement age.</p>
+        <p>Once saved, the plan repeats every December, and nothing moves until users decide.</p>
+      </div>
+    </section>
+
+    <section class="col stack-s">
+      <h3 class="heading-s">External accounts count too</h3>
+      <div class="prose body">
+        <p>Users add external pension assets, such as a 3a account at another bank or pension fund capital, with type, amount and foundation.</p>
+        <p>They get a year like any other account, so the plan shows everything that will be paid out.</p>
+      </div>
+    </section>
+
+    <section class="col stack-s">
+      <h3 class="heading-s">Dragging was worth the build effort</h3>
+      <div class="prose body">
+        <p>A bar chart fills up as users pick years. True Wealth accounts show in orange, external ones in grey. Users can also drag the bars to move a payout to another year.</p>
+        <p>Before saving, users see how their payouts spread across the years.</p>
+        <p>Draggable bars were my call. Developers pushed back on the effort to build them. I argued that dragging adds something extra to interacting with the plan, and feels natural on mobile, and the dragging stayed in.</p>
+      </div>
+    </section>
+
+    <section class="col stack-s">
+      <h3 class="heading-s">A reminder every December</h3>
+      <div class="prose body">
+        <p>Every December, a message lists that year’s accounts. Users can adjust the plan or continue.</p>
+        <p>The withdrawal opens with those accounts selected. Users pick a destination: their untied portfolio, suggested because it’s ready and fully digital, or an external account.</p>
+        <p>Then they choose when the transfer starts and confirm where they live, so withholding tax is handled correctly. A summary closes the flow.</p>
+      </div>
+    </section>
+
+    <div class="col-wide">
+      <Demo phonePadding="24px 12px">
+        <div class="wide-only time-demo"><ItsTimeDemo client:visible style={{ width: "100%", height: "100%" }} /></div>
+        <div class="phone-only crop-demo"><ItsTimeDemo client:visible crop style={{ width: "100%", height: "100%" }} /></div>
+      </Demo>
+    </div>
+
+    <section class="col stack">
+      <h2 class="heading-m">Results</h2>
+      <p class="body">Not launched yet. In five internal user tests, people found the plan easy to set up and valued the reminder when it’s time to withdraw.</p>
+    </section>
+
+    <section class="col stack">
+      <h2 class="heading-m">What I learned</h2>
+      <p class="body">I learned how important it is to plan retirement early, and how much tax optimisation shapes those decisions.</p>
+    </section>
+
+    <NextCaseStudy title="Jubiläums Couponing" href="/migrolino" />
+    <Contact />
+  </article>
+</Base>
+
+<style>
+  .plan-demo { width: 480px; height: 705px; }
+  .time-demo { width: 560px; height: 616px; }
+  .crop-demo { width: 300px; max-width: 100%; aspect-ratio: 10 / 11; }
+</style>
